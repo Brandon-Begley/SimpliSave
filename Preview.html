@@ -1,0 +1,554 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Common Ledger · Local preview</title><style>
+
+
+
+:root{color:#20382f;background:#f5f4eb;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:1024px;margin:auto;padding:0 clamp(16px,5vw,56px)}
+header{background:#183e31;color:#f5f4eb;padding:18px 0}.brand{font:600 clamp(20px,4vw,28px) Georgia,serif;white-space:nowrap}.brand i{color:#d7ed9f;font-style:normal;margin-right:5px}.identity{max-width:40%;overflow-wrap:anywhere;text-align:right;font-size:13px}
+nav{display:flex;gap:clamp(9px,4vw,32px);border-bottom:1px solid #c5cbbd}nav button{padding:16px 0 12px;border-bottom:3px solid transparent;color:#526456}nav button[aria-current]{border-color:#386248;color:#173e2e;font-weight:700}
+main{padding-bottom:48px!important}.heading,.sectionhead,.category>div,.transaction{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.heading{margin:30px 0 18px}h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(35px,6vw,56px);letter-spacing:-.045em}h2{font-size:clamp(23px,3.4vw,30px);letter-spacing:-.035em}.heading input{width:auto}
+.summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;background:#193f32;color:#fffdf2;padding:clamp(24px,5vw,48px);border-radius:18px}.summary strong{display:block;color:#daf0ab;font:normal clamp(36px,7vw,72px)/1.2 Georgia,serif}.summary small,.summary span{color:#d4e0cb}.summary dl{display:grid;grid-template-columns:auto auto;gap:8px 20px}.summary dd{font-variant-numeric:tabular-nums;text-align:right}
+.panel{background:#fffef8;border:1px solid #d3d7c9;border-radius:16px;margin:18px 0;padding:clamp(16px,3vw,32px)}.sectionhead{margin-bottom:14px}.panel p{color:#546356;margin:12px 0}.primary,.outline{display:inline-block;border-radius:8px;padding:9px 16px;font-weight:600}.primary{background:#214d39;color:white}.outline{border:1px solid #a8b5a5}.category,.member{padding:12px 0;border-bottom:1px solid #e2e6db}.category span,small{color:#566558;font-size:.84rem}.category progress{width:100%;height:8px;accent-color:#568357}.transaction{width:100%;padding:14px 0;border-top:1px solid #e2e6db;text-align:left}.transaction span{flex:1;overflow-wrap:anywhere}.transaction small,.member small{display:block}.income{color:#346f42}.expense{color:#754637}button,a{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #628e70;outline-offset:2px}
+form{display:grid;gap:14px;margin-top:16px}label{display:grid;gap:4px;font-weight:600;font-size:.9rem}input,select{max-width:100%;min-width:0;width:100%;border:1px solid #b4bfaf;border-radius:7px;background:white;color:#20382f;padding:9px 11px;font-size:16px}.notice{padding:12px 16px;background:#e1ebce;border-radius:8px}.notice button{text-decoration:underline}.danger{color:#934438;text-align:left}button:disabled{opacity:.55}
+dialog{position:fixed;inset:0;margin:auto;border:1px solid #bec7b8;border-radius:16px;width:min(440px,94vw);max-height:92dvh;overflow:auto;padding:24px;color:inherit;background:#fffef8}dialog::backdrop{background:#0a2118aa}dialog form{margin:0}.member,.category,.notice{overflow-wrap:anywhere}
+
+h1,h2,dl,dd{margin:0}button{font:inherit;border:0;color:inherit;background:none}header .wrap{display:flex;justify-content:space-between;align-items:center}.preview{background:#e1ebce;font-size:.85rem;padding:8px 0}.preview .wrap{display:flex;align-items:center;justify-content:space-between}.preview button{text-decoration:underline}.member{overflow-wrap:anywhere}.transaction strong{white-space:nowrap}dialog button{margin-top:4px}
+.plan-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0 22px}
+.plan-totals>div{padding:14px 16px;background:#f2f5fc;border-radius:12px}
+.plan-totals>div:first-child{background:#ecebff;color:#403893}
+.plan-totals small,.plan-totals strong,.plan-card small{display:block}
+.plan-totals strong{font:650 clamp(19px,3vw,29px)/1.4 system-ui}
+.plan-card{border:1px solid #d8deea;border-radius:12px;margin-top:12px;overflow:hidden}
+.plan-card summary{list-style:none;cursor:pointer;background:#f8f9fc;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.plan-card summary::after{content:'+';color:#5950a9}.plan-card[open] summary::after{content:'−'}.plan-card summary>span{flex:1}
+.plan-card summary>span,.plan-row span{min-width:0;overflow-wrap:anywhere}
+.plan-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 15px;border-top:1px solid #e4e7ef}
+.plan-row span{flex:1;min-width:105px}.plan-row button{padding:7px 11px;font-size:.85rem}
+.installment-panel form label+label{margin-top:8px}
+:root{background:#f5f6fa;color:#222a40}header{background:#242441;color:#fff}
+.brand,h1,h2,.summary strong{font-family:system-ui,sans-serif}.brand{letter-spacing:-.045em}.brand i{color:#bcb6ff}
+h1,h2{font-weight:650}h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(21px,3vw,26px)}
+.panel,dialog{background:#fff;border-color:#dbe0eb}.panel{box-shadow:0 3px 12px #25365508}
+.primary{background:#5345a7;color:white}.outline{border-color:#bfc3d6}
+.summary{background:#302e51}.summary strong{color:#e1dcff}.summary small,.summary span{color:#e3e1ef}
+nav button[aria-current]{border-color:#6354b1;color:#453897}
+small,.category span{color:#586278}.income{color:#19705f}.expense{color:#874328}
+.preview,.notice{background:#e9e6fa;color:#3c3565}nav{overflow-x:auto;white-space:nowrap;scrollbar-width:thin}nav button{flex-shrink:0}
+.planner-toolbar,.appearance-options{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.planner-toolbar{justify-content:flex-end}.planner-fields{display:grid;gap:12px}
+.agenda-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #c6cbda80;flex-wrap:wrap}
+.agenda-row>div:first-child,.agenda-row>b:first-child{flex:1;min-width:112px}.agenda-row small{display:block}
+.agenda-row.payday>strong{color:#137058}.agenda-row.installment>strong{color:#5844a3}.agenda-row button{font-size:.85rem}
+.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.weekday{font-size:.78rem;text-align:center;padding:6px 0}
+.day-cell{min-height:74px;padding:6px;text-align:left;display:flex;align-items:start;flex-direction:column;gap:3px;background:#fff;color:inherit;border:1px solid #c9ccda;border-radius:8px}
+.day-cell[aria-pressed=true],.appearance-options [aria-pressed=true]{outline:2px solid #6955bb;outline-offset:-2px;background:#e9e5ff}
+.event-tag{font-size:.67rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 4px;border-radius:3px;background:#f9e2ca;color:#693b17}
+.event-tag.payday{background:#d2edde;color:#145637}.event-tag.installment{background:#e5dffb;color:#503a88}
+details.panel>summary{cursor:pointer;font-weight:600}
+[data-appearance="Dark"]{color-scheme:dark;background:#141823;color:#e7ebf3}
+[data-appearance="Dark"] :is(.panel,dialog,.day-cell,input,select){background:#202636;color:#edf0f7;border-color:#41495d}
+[data-appearance="Dark"] :is(.plan-totals>div,.plan-card summary,.notice,.preview){background:#30354c;color:#f2efff}
+[data-appearance="Dark"] :is(small,.category span,.panel p,nav button){color:#bbc5d8}
+[data-appearance="Dark"] :is(.income,.agenda-row.payday>strong){color:#89d8b9}
+[data-appearance="Dark"] :is(.expense,.agenda-row.installment>strong){color:#d9b9ff}
+[data-appearance="Dark"] .event-tag{color:#432f37}
+[data-appearance="Dark"] :is([aria-pressed=true],nav button[aria-current]){background:#373253;color:#ede6ff}
+[data-appearance="Dark"] .panel{padding:16px;margin:12px 0}[data-appearance="Dark"] .agenda-row{padding:9px 0}
+[data-appearance="Soft"]{background:#fcf5f0;color:#483f48;font-size:17px}
+[data-appearance="Soft"] :is(header,.summary){background:#675369}
+[data-appearance="Soft"] .panel{background:#fffaf7;border-color:#ecd9d2;border-radius:22px}
+[data-appearance="Soft"] :is(.preview,.plan-totals>div,.plan-card summary){background:#f4e7e1;color:#4e4149}
+[data-appearance="Soft"] .primary{background:#755a70}
+[data-appearance="Soft"] :is(button,input,select){min-height:44px}
+@media(max-width:550px){nav{gap:15px;font-size:.87rem}.day-cell{padding:4px;min-height:62px}.month-grid{gap:2px}.event-tag{font-size:.63rem}.agenda-row{gap:7px}.agenda-row button{padding:7px}.plan-totals{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}}.spend-amount{display:block;font-size:clamp(32px,6vw,58px);font-weight:650;letter-spacing:-.055em;margin:8px 0}.spend-amount~button{margin-top:12px}</style><body><div class="preview"><div class="wrap">Local preview · Sample data<button id="reset">Reset demo</button></div></div>
+<header><div class="wrap"><div class="brand"><i>▥</i> Common Ledger</div><span>Alex</span></div></header><main class="wrap"><nav id="nav"></nav><section class="heading"><h1 id="heading"></h1><input aria-label="Budget month" type="month" id="month"></section><div id="content"></div></main>
+<dialog id="editor"><form id="form"><div class="sectionhead"><h2 id="formTitle"></h2><button type="button" id="close" aria-label="Close">✕</button></div><div id="fields"></div><button class="primary">Save</button><button type="button" id="remove" class="danger">Delete transaction</button></form></dialog>
+<script>
+'use strict'
+const by=id=>document.getElementById(id), money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n/100)
+const now=new Date(), today=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10), current=today.slice(0,7)
+const seed=()=>({members:[['Alex','alex@example.com'],['Sam','sam@example.com']],entries:[
+ ['Weekly groceries','Groceries',8642,'expense','Alex'],['Electric bill','Utilities',11200,'expense','Sam'],['Monthly rent','Housing',125000,'expense','Sam'],['Paycheck','Salary',420000,'income','Alex']
+].map(([description,category,cents,kind,who],i)=>({id:String(i),description,category,cents,kind,day:current+'-01',who,updated:who})),limits:[['Housing',125000],['Groceries',65000],['Utilities',22000],['Dining out',18000]].map(([category,cents])=>({category,cents,month:current})),history:[]})
+let data=seed(), page='Payday',mode,edit
+try{data=JSON.parse(localStorage.getItem('common-ledger-preview-v1'))||data}catch{}
+const save=()=>{try{localStorage.setItem('common-ledger-preview-v1',JSON.stringify(data))}catch{}}
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
+const button=(text,fn,cls)=>{const n=el('button',text,cls);n.onclick=fn;return n}
+const panel=(title,action)=>{const n=el('section',undefined,'panel'),h=el('div',undefined,'sectionhead');h.append(el('h2',title));if(action)h.append(action);n.append(h);by('content').append(n);return n}
+const line=(parent,a,b)=>{const n=el('div',undefined,'member');n.append(el('b',a),el('small',b));parent.append(n)}
+by('month').value=current
+by('month').onchange=render
+function showInstallments(root, plans, payments, today, submit) {
+  const money = cents => (cents / 100).toLocaleString('en-US', {style:'currency',currency:'USD'})
+  const node = (tag, text, cls) => {
+    const n = document.createElement(tag)
+    if (text !== undefined) n.textContent = text
+    if (cls) n.className = cls
+    return n
+  }
+  const formatDate = day => new Date(day+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
+  const schedule = plans.flatMap(plan => Array.from({length:plan.installments},(_,index)=>{
+    const date = new Date(plan.first_due+'T00:00:00Z')
+    date.setUTCDate(date.getUTCDate()+index*plan.interval_days)
+    return {plan,number:index+1,due:date.toISOString().slice(0,10),
+      cents:Math.floor(plan.cents/plan.installments)+Number(index<plan.cents%plan.installments),
+      paid:payments.some(p=>p.plan_id===plan.id && p.number===index+1)}
+  })).sort((a,b)=>a.due.localeCompare(b.due))
+  const unpaid = schedule.filter(row=>!row.paid)
+  root.replaceChildren()
+  const top = node('div',undefined,'sectionhead')
+  const add = node('button','+ Add plan','primary')
+  top.append(node('h2','Installment plans'),add)
+  root.append(top)
+  const summary=node('div',undefined,'plan-totals')
+  for(const [label,value] of [['Still owed',money(unpaid.reduce((sum,r)=>sum+r.cents,0))],['Next payment',unpaid.length?money(unpaid[0].cents):'—'],['Due date',unpaid.length?formatDate(unpaid[0].due):'—']]){
+    const item=node('div');item.append(node('small',label),node('strong',value));summary.append(item)
+  }
+  root.append(summary)
+  const dialog=node('dialog'), form=node('form'), heading=node('h2'), fields=node('div'), error=node('p'), actions=node('div',undefined,'sectionhead')
+  const cancel=node('button','Cancel','outline'), save=node('button','Save','primary')
+  cancel.type='button';cancel.onclick=()=>dialog.close()
+  actions.append(cancel,save);error.setAttribute('role','alert');form.append(heading,fields,error,actions);dialog.append(form);root.append(dialog)
+  function field(title,name,type,value,min,max,step){
+    const label=node('label',title),input=node('input')
+    input.name=name;input.type=type;input.value=value;input.required=true
+    if(min!==undefined)input.min=min
+    if(max!==undefined)input.max=max
+    if(step)input.step=step
+    if(type==='text')input.maxLength=100
+    label.append(input);fields.append(label)
+  }
+  let paying=null
+  function open(row){
+    paying=row;fields.replaceChildren();error.textContent=''
+    heading.textContent=row?'Record payment':'Add installment plan'
+    if(row){fields.append(node('p',row.plan.purchase+' · '+money(row.cents)+' · Payment '+row.number+' of '+row.plan.installments));field('Date paid','day','date',today)}
+    else{
+      field('Purchase','purchase','text','');field('Provider','provider','text','');field('Category','category','text','Shopping')
+      field('Purchase total (USD)','amount','number','',0.02,999999999.99,'0.01')
+      field('First payment due','first_due','date',today)
+      field('Number of payments','installments','number',4,2,60)
+      field('Days between payments','interval_days','number',14,1,365)
+    }
+    dialog.showModal()
+  }
+  add.onclick=()=>open(null)
+  form.onsubmit=async event=>{
+    event.preventDefault()
+    const values=Object.fromEntries(new FormData(form))
+    const body={purchase:values.purchase,provider:values.provider,category:values.category,first_due:values.first_due,
+      cents:Math.round(Number(values.amount)*100),installments:Number(values.installments),interval_days:Number(values.interval_days)}
+    if(!paying && body.cents<body.installments){error.textContent='Each payment must be at least one cent.';return}
+    save.disabled=true
+    try{
+      if(paying)await submit('plans/'+paying.plan.id+'/pay/'+paying.number+'?day='+values.day)
+      else await submit('plans',body)
+      dialog.close()
+    }catch(e){error.textContent=e.message}finally{save.disabled=false}
+  }
+  if(!plans.length)root.append(node('p','Add a pay-in-4 purchase to see its payment dates and remaining balance.'))
+  for(const plan of plans){
+    const list=schedule.filter(row=>row.plan.id===plan.id)
+    const detail=node('details',undefined,'plan-card');detail.open=plans.length===1 || unpaid[0]?.plan.id===plan.id
+    const caption=node('summary'), title=node('span'),balance=node('b',money(list.reduce((n,r)=>n+(r.paid?0:r.cents),0))+' left')
+    title.append(node('b',plan.purchase),node('small',plan.provider+' · '+list.filter(r=>r.paid).length+' of '+list.length+' paid'))
+    caption.append(title,balance);detail.append(caption)
+    for(const row of list){
+      const line=node('div',undefined,'plan-row'), desc=node('span')
+      desc.append(node('b',formatDate(row.due)),node('small','Payment '+row.number+(row.paid?' · Paid':row.due<today?' · Overdue':row.due===today?' · Due today':'')))
+      line.append(desc,node('strong',money(row.cents)))
+      if(!row.paid){const button=node('button','Record payment','outline');button.onclick=()=>open(row);line.append(button)}
+      detail.append(line)
+    }
+    root.append(detail)
+  }
+}
+
+function defaultPlans(){
+ return [{id:'demo-plan',purchase:'Desk chair',category:'Home office',provider:'Pay in 4',first_due:today,installments:4,interval_days:14,cents:23999}]
+}
+function renderPlans(){
+ data.plans??=defaultPlans();data.payments??=[]
+ const section=el('section',undefined,'panel installment-panel');by('content').append(section)
+ showInstallments(section,data.plans,data.payments,today,async(path,body)=>{
+   if(body){data.plans.push({...body,id:crypto.randomUUID()});data.history.unshift('Added installment plan · '+body.purchase)}
+   else{
+     const match=/^plans\/([^/]+)\/pay\/(\d+)\?day=(.+)$/.exec(path)
+     const plan=data.plans.find(p=>p.id===match[1]),number=Number(match[2])
+     if(data.payments.some(p=>p.plan_id===plan.id&&p.number===number))return
+     const entry_id=crypto.randomUUID()
+     data.entries.unshift({id:entry_id,kind:'expense',description:plan.purchase+' · '+number+'/'+plan.installments,category:plan.category,day:match[3],cents:Math.floor(plan.cents/plan.installments)+Number(number<=plan.cents%plan.installments),who:'Alex',updated:'Alex'})
+     data.payments.push({plan_id:plan.id,number,entry_id})
+     data.history.unshift('Paid installment · '+plan.purchase)
+   }
+   save();render()
+ })
+}
+/* Shared presentation for the online app and the standalone household demo. */
+const HouseholdPlanner = (() => {
+  const dayMs = 86400000
+  const stamp = day => Date.parse(day+'T00:00:00Z')
+  const iso = stamp => new Date(stamp).toISOString().slice(0,10)
+  const plus = (day,n) => iso(stamp(day)+n*dayMs)
+  const dateLabel = day => new Date(stamp(day)).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})
+  const usd = n => (n/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
+  function elem(tag,text,cls){
+    const n=document.createElement(tag)
+    if(text!==undefined)n.textContent=text
+    if(cls)n.className=cls
+    return n
+  }
+  function button(text,fn,cls='outline'){
+    const n=elem('button',text,cls);n.type='button';n.onclick=fn;return n
+  }
+  function events(data,start,end){
+    const list=[]
+    const recorded=new Set(data.settlements.map(s=>s.schedule_id+'/'+s.day))
+    for(const s of data.schedules){
+      const origin=stamp(s.start_day)
+      for(let t=Math.max(stamp(start),origin);t<=stamp(end);t+=dayMs){
+        const day=iso(t), gap=(t-origin)/dayMs
+        const date=new Date(t)
+        const last=new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,0)).getUTCDate()
+        const repeats=s.cadence==='Monthly'?date.getUTCDate()===Math.min(Number(s.start_day.slice(-2)),last):s.cadence==='Weekly'?gap%7===0:s.cadence==='Every two weeks'?gap%14===0:gap===0
+        if(repeats)list.push({day,title:s.title,kind:s.kind,cents:s.cents,id:s.id,done:recorded.has(s.id+'/'+day),detail:s.cadence})
+      }
+    }
+    for(const p of data.plans){
+      for(let i=0;i<p.installments;i++){
+        const day=plus(p.first_due,i*p.interval_days)
+        if(day>=start&&day<=end)list.push({day,title:p.purchase,kind:'installment',detail:p.provider+' · '+(i+1)+' of '+p.installments,cents:Math.floor(p.cents/p.installments)+Number(i<p.cents%p.installments),id:p.id,number:i+1,done:data.payments.some(x=>x.plan_id===p.id&&x.number===i+1)})
+      }
+    }
+    return list.sort((a,b)=>a.day.localeCompare(b.day)||a.title.localeCompare(b.title))
+  }
+  const themes=['Bright','Dark','Soft']
+  function theme(value){
+    try{value=value||localStorage.getItem('ledger-appearance')||'Bright';localStorage.setItem('ledger-appearance',value)}catch{}
+    document.documentElement.dataset.appearance=themes.includes(value)?value:'Bright'
+  }
+  function appearance(root){
+    root.replaceChildren(elem('h2','Appearance'))
+    const options=elem('div',undefined,'appearance-options')
+    for(const t of themes){
+      const b=button(t,()=>{theme(t);appearance(root)})
+      b.setAttribute('aria-pressed',String(document.documentElement.dataset.appearance===t))
+      options.append(b)
+    }
+    root.append(options)
+  }
+  function show(root,data,page,month,today,send){
+    root.replaceChildren()
+    const status=elem('p');status.setAttribute('role','status')
+    const dialog=elem('dialog'),form=elem('form'),heading=elem('h2'),fields=elem('div',undefined,'planner-fields'),error=elem('div')
+    error.setAttribute('role','alert')
+    const actions=elem('div',undefined,'sectionhead'),commit=elem('button','Save','primary')
+    actions.append(button('Cancel',()=>dialog.close()),commit);form.append(heading,fields,error,actions);dialog.append(form);root.append(dialog)
+    function field(title,name,type,value,options){
+      const label=elem('label',title),input=elem(options?'select':'input')
+      if(options)for(const text of options)input.append(elem('option',text))
+      else input.type=type
+      input.required=true;input.name=name;input.value=value
+      if(type==='number'){input.step='0.01';input.min='0.01';input.max='999999999.99'}
+      if(type==='text')input.maxLength=100
+      label.append(input);fields.append(label)
+    }
+    let recording
+    function open(kind,event){
+      recording=event;fields.replaceChildren();error.textContent=''
+      heading.textContent=event?(event.kind==='payday'?'Record income':'Record payment'):'Schedule '+(kind==='payday'?'a payday':'a bill')
+      if(event){fields.append(elem('p',event.title+' · '+usd(event.cents)));field('Transaction date','day','date',today)}
+      else{field('Name','title','text','');field('Amount (USD)','amount','number','');field('First date','start_day','date',month===today.slice(0,7)||page!=='Calendar'?today:month+'-01');field('Repeats','cadence','select',kind==='payday'?'Every two weeks':'Monthly',['Once','Weekly','Every two weeks','Monthly']);form.dataset.kind=kind}
+      dialog.showModal()
+    }
+    form.onsubmit=async e=>{
+      e.preventDefault();const v=Object.fromEntries(new FormData(form));commit.disabled=true
+      try{
+        if(recording){const r=recording;await send(r.kind==='installment'?'plans/'+r.id+'/pay/'+r.number+'?day='+v.day:'schedules/'+r.id+'/record/'+r.day+'?day='+v.day,'POST')}
+        else await send('schedules','POST',{title:v.title,cents:Math.round(Number(v.amount)*100),kind:form.dataset.kind,cadence:v.cadence,start_day:v.start_day})
+        dialog.close()
+      }catch(e){error.textContent=e.message}finally{commit.disabled=false}
+    }
+    function rows(parent,items){
+      for(const r of items){
+        const line=elem('div',undefined,'agenda-row '+r.kind),info=elem('div'),amount=elem('strong',(r.kind==='payday'?'+':'−')+usd(r.cents))
+        info.append(elem('b',r.title),elem('small',dateLabel(r.day)+' · '+r.detail+(r.done?' · Recorded':'')))
+        line.append(info,amount)
+        if(!r.done)line.append(button(r.kind==='payday'?'Record income':'Record payment',()=>open('',r)))
+        parent.append(line)
+      }
+    }
+    if(page==='Overview'){
+      const upcoming=events(data,today,plus(today,29)).filter(r=>!r.done && r.kind!=='payday')
+      const card=elem('section',undefined,'panel')
+      card.append(elem('h2','Upcoming payments'),elem('p',usd(upcoming.reduce((sum,r)=>sum+r.cents,0))+' scheduled over the next 30 days'))
+      rows(card,upcoming.slice(0,5))
+      if(upcoming.length>5)card.append(elem('small','Open Calendar to see all scheduled payments.'))
+      root.append(card)
+      return
+    }
+    const tools=elem('div',undefined,'planner-toolbar')
+    tools.append(button('+ Bill',()=>open('bill')),button('+ Payday',()=>open('payday'),'primary'))
+    root.append(tools,status)
+    if(page==='Calendar'){
+      const first=month+'-01',date=new Date(stamp(first)),end=iso(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,0))
+      const items=events(data,first,end),grid=elem('div',undefined,'month-grid'),agenda=elem('section',undefined,'panel')
+      for(const w of ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'])grid.append(elem('b',w,'weekday'))
+      for(let i=0;i<date.getUTCDay();i++)grid.append(elem('span'))
+      function select(day){
+        agenda.replaceChildren(elem('h2',dateLabel(day)))
+        const daily=items.filter(r=>r.day===day)
+        if(daily.length)rows(agenda,daily);else agenda.append(elem('p','Nothing scheduled.'))
+        for(const cell of grid.querySelectorAll('button'))cell.setAttribute('aria-pressed',String(cell.dataset.day===day))
+      }
+      for(let d=first;d<=end;d=plus(d,1)){
+        const day=d,cell=button(String(Number(day.slice(-2))),()=>select(day),'day-cell')
+        cell.dataset.day=day;const daily=items.filter(r=>r.day===day);cell.setAttribute('aria-label',dateLabel(day)+', '+daily.length+' scheduled')
+        for(const r of daily.slice(0,2))cell.append(elem('small',r.title,'event-tag '+r.kind))
+        if(daily.length>2)cell.append(elem('small','+'+(daily.length-2)))
+        grid.append(cell)
+      }
+      root.append(grid,agenda);select(today.startsWith(month)?today:(items[0]?.day||first))
+    }else{
+      const next=events(data,today,plus(today,366)).find(r=>r.kind==='payday'&&!r.done)
+      const end=next?.day||plus(today,13),items=events(data,today,end)
+      const due=items.filter(r=>!r.done&&r.kind!=='payday'&&(!next||r.day<end))
+      const hero=elem('section',undefined,'summary'),left=elem('div'),right=elem('div')
+      left.append(elem('small',next?'Due before next payday':'Due in the next 14 days'),elem('strong',usd(due.reduce((s,r)=>s+r.cents,0))),elem('span',due.length+' scheduled payments'))
+      right.append(elem('small','Next paycheck'),elem('h2',next?usd(next.cents):'Unscheduled'),elem('span',next?dateLabel(next.day):'Add your payday above'))
+      hero.append(left,right);root.append(hero)
+      const agenda=elem('section',undefined,'panel');agenda.append(elem('h2','Payment timeline'))
+      if(items.length)rows(agenda,items);else agenda.append(elem('p','Add your next bill or payday to start your timeline.'))
+      root.append(agenda)
+    }
+    if(data.schedules.length){
+      const manage=elem('details',undefined,'panel');manage.append(elem('summary','Manage scheduled bills and paydays'))
+      for(const s of data.schedules){
+        const line=elem('div',undefined,'agenda-row');line.append(elem('b',s.title),elem('small',s.cadence),button('Remove',async()=>{
+          if(!confirm('Remove this schedule? Recorded transactions will stay in the ledger.'))return
+          try{await send('schedules/'+s.id,'DELETE')}catch(e){status.textContent=e.message}
+        }));manage.append(line)
+      }
+      root.append(manage)
+    }
+  }
+  theme()
+  return {show,appearance,events}
+})()
+
+function seedSchedule(){
+ const offset=n=>new Date(Date.parse(today+'T00:00:00Z')+n*86400000).toISOString().slice(0,10)
+ return [{id:'pay-demo',kind:'payday',title:'Alex’s paycheck',cents:210000,start_day:offset(6),cadence:'Every two weeks'},
+ {id:'bill-demo',kind:'bill',title:'Internet',cents:6500,start_day:offset(2),cadence:'Monthly'}]
+}
+async function plannerAction(path,method,body){
+ if(path==='schedules'){data.schedules.push({...body,id:crypto.randomUUID()});data.history.unshift('Scheduled '+body.kind+' · '+body.title)}
+ else if(method==='DELETE'){const id=path.split('/')[1];data.schedules=data.schedules.filter(s=>s.id!==id);data.settlements=data.settlements.filter(s=>s.schedule_id!==id);data.history.unshift('Removed schedule')}
+ else{
+   const [route,query]=path.split('?'),[type,id,,key]=route.split('/'),day=new URLSearchParams(query).get('day'),entry_id=crypto.randomUUID()
+   if(type==='plans'){
+     const p=data.plans.find(p=>p.id===id),number=Number(key)
+     if(data.payments.some(x=>x.plan_id===id&&x.number===number))return
+     data.payments.push({plan_id:id,number,entry_id})
+     data.entries.unshift({id:entry_id,description:p.purchase+' · '+number+'/'+p.installments,kind:'expense',category:p.category,day,cents:Math.floor(p.cents/p.installments)+Number(number<=p.cents%p.installments),who:'Alex',updated:'Alex'})
+   }else{
+     const s=data.schedules.find(s=>s.id===id)
+     if(data.settlements.some(x=>x.schedule_id===id&&x.day===key))return
+     data.settlements.push({schedule_id:id,day:key,entry_id})
+     data.entries.unshift({id:entry_id,description:s.title,kind:s.kind==='bill'?'expense':'income',category:s.kind==='bill'?(s.category||'Bills'):'Paycheck',day,cents:s.cents,who:'Alex',updated:'Alex'})
+   }
+   data.history.unshift('Recorded · '+data.entries[0].description)
+ }
+ save();render()
+}
+const FamilyBudget = (() => {
+  const categories=['Diapers & wipes','Feeding & formula','Childcare','Medical & insurance','Clothing','Gear & nursery','Transportation','Prenatal & postpartum','Books & activities','Other']
+  const usd=n=>(n/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
+  const amount=v=>Math.round(Number(v)*100)
+  const stamp=d=>Date.parse(d+'T00:00:00Z')
+  const after=(d,n)=>new Date(stamp(d)+n*86400000).toISOString().slice(0,10)
+  const isBaby=c=>String(c).startsWith('Baby / ')
+  function node(tag,text,cls){
+    const el=document.createElement(tag)
+    if(text!==undefined)el.textContent=text
+    if(cls)el.className=cls
+    return el
+  }
+  function button(label,fn,cls='outline'){
+    const el=node('button',label,cls);el.type='button';el.onclick=fn;return el
+  }
+  function dueThrough(data,end){
+    let sum=0
+    for(const s of data.schedules.filter(s=>s.kind==='bill'&&s.start_day<=end)){
+      const days=(stamp(end)-stamp(s.start_day))/86400000
+      let count=1
+      if(s.cadence==='Weekly'||s.cadence==='Every two weeks')count+=Math.floor(days/(s.cadence==='Weekly'?7:14))
+      if(s.cadence==='Monthly'){
+        const e=new Date(stamp(end)),a=new Date(stamp(s.start_day))
+        const last=new Date(Date.UTC(e.getUTCFullYear(),e.getUTCMonth()+1,0)).getUTCDate()
+        count+=(e.getUTCFullYear()-a.getUTCFullYear())*12+e.getUTCMonth()-a.getUTCMonth()-Number(e.getUTCDate()<Math.min(last,a.getUTCDate()))
+      }
+      const paid=data.settlements.filter(p=>p.schedule_id===s.id&&p.day<=end).length
+      sum+=Math.max(0,count-paid)*s.cents
+    }
+    for(const p of data.plans)for(let i=0;i<p.installments;i++){
+      if(after(p.first_due,i*p.interval_days)<=end&&!data.payments.some(x=>x.plan_id===p.id&&x.number===i+1))
+        sum+=Math.floor(p.cents/p.installments)+Number(i<p.cents%p.installments)
+    }
+    return sum
+  }
+  function show(root,data,page,month,today,send){
+    root.replaceChildren()
+    const dialog=node('dialog'),form=node('form'),heading=node('h2'),fields=node('div',undefined,'planner-fields'),error=node('p')
+    const actions=node('div',undefined,'sectionhead'),save=node('button','Save','primary')
+    actions.append(button('Cancel',()=>dialog.close()),save);form.append(heading,fields,error,actions);dialog.append(form);root.append(dialog)
+    function field(label,key,type,val,options){
+      const l=node('label',label),i=node(options?'select':'input')
+      if(options){for(const option of options)i.append(node('option',option))}else i.type=type
+      i.name=key;i.required=true;i.value=val??''
+      if(type==='text')i.maxLength=100
+      if(type==='number'){i.step='0.01';i.min=['reserved','buffer','limit'].includes(key)?0:key==='balance'?-999999999.99:0.01;i.max=999999999.99}
+      l.append(i);fields.append(l)
+    }
+    let submit
+    form.onsubmit=async e=>{
+      e.preventDefault();save.disabled=true
+      try{await submit(Object.fromEntries(new FormData(form)));dialog.close()}catch(e){error.textContent=e.message}finally{save.disabled=false}
+    }
+    function begin(title,fn){fields.replaceChildren();error.textContent='';heading.textContent=title;submit=fn}
+    function cashForm(){
+      begin('Update household cash',v=>send('cash','PUT',{balance:amount(v.balance),buffer:amount(v.buffer)}))
+      fields.append(node('p','Enter today’s combined spendable account balances, including money reserved for goals.'))
+      field('Current cash (USD)','balance','number',data.cash?data.cash.balance/100:'')
+      field('Keep for everyday essentials until payday (USD)','buffer','number',(data.cash?.buffer||0)/100)
+      dialog.showModal()
+    }
+    function goalForm(g,baby){
+      begin(g?'Edit savings goal':'Create savings goal',v=>send(g?'goals/'+g.id+'?revision='+g.revision:'goals',g?'PUT':'POST',{title:v.title,target:amount(v.target),reserved:amount(v.reserved),baby:v.scope==='Baby'}))
+      field('Goal name','title','text',g?.title);field('Target (USD)','target','number',g?g.target/100:'')
+      field('Already set aside within household cash (USD)','reserved','number',(g?.reserved||0)/100)
+      field('For','scope','select',baby?'Baby':'Household',['Household','Baby'])
+      if(g)fields.append(button('Remove goal',async()=>{
+        if(!confirm('Remove this goal and release its reserved cash?'))return
+        try{await send('goals/'+g.id+'?revision='+g.revision,'DELETE');dialog.close()}catch(e){error.textContent=e.message}
+      }))
+      dialog.showModal()
+    }
+    function babyForm(mode){
+      begin(mode,v=>{
+        const category='Baby / '+v.category,cents=amount(v.amount??v.limit)
+        if(mode==='Set category budget')return send('limits','POST',{month,category,cents})
+        if(mode==='Add recurring cost')return send('schedules','POST',{title:v.title,kind:'bill',category,cents,start_day:v.day,cadence:v.cadence})
+        if(mode==='Add pay-in-4 plan')return send('plans','POST',{purchase:v.title,provider:v.provider,category,cents,first_due:v.day,installments:4,interval_days:14})
+        return send('entries','POST',{description:v.title,category,cents,day:v.day,kind:'expense'})
+      })
+      if(mode!=='Set category budget')field('Description','title','text','')
+      field('Baby category','category','select',categories[0],categories)
+      if(mode==='Add pay-in-4 plan')field('Provider','provider','text','')
+      field(mode==='Add pay-in-4 plan'?'Full purchase price (USD)':'Amount (USD)',mode==='Set category budget'?'limit':'amount','number','')
+      if(mode!=='Set category budget')field(mode==='Log expense'?'Date paid':'First due date','day','date',month===today.slice(0,7)?today:month+'-01')
+      if(mode==='Add recurring cost')field('Repeats','cadence','select','Monthly',['Weekly','Every two weeks','Monthly'])
+      dialog.showModal()
+    }
+    const panel=title=>{const p=node('section',undefined,'panel');p.append(node('h2',title));root.append(p);return p}
+    const line=(p,a,b)=>{const l=node('div',undefined,'agenda-row');l.append(node('b',a),node('span',b));p.append(l)}
+    function goals(baby){
+      const p=panel(baby?'Baby savings goals':'Savings goals')
+      p.append(button('+ Savings goal',()=>goalForm(null,baby)))
+      const goals=data.goals.filter(g=>!baby||g.baby)
+      if(!goals.length)p.append(node('p','Create a goal and enter how much of your household cash you’ve set aside.'))
+      for(const g of goals){
+        const row=node('div',undefined,'category');row.append(button(g.title,()=>goalForm(g,Boolean(g.baby))),node('span',' '+usd(g.reserved)+' of '+usd(g.target)))
+        const bar=node('progress');bar.max=g.target;bar.value=g.reserved;bar.setAttribute('aria-label',g.title);row.append(bar);p.append(row)
+      }
+    }
+    if(page==='Goals'){goals(false);return}
+    if(page==='Payday'){
+      const next=HouseholdPlanner.events(data,today,after(today,366)).find(r=>r.kind==='payday'&&!r.done)
+      const end=next?.day||after(today,13),due=dueThrough(data,end),reserved=data.goals.reduce((s,g)=>s+g.reserved,0)
+      const p=panel('Safe to spend'),cash=data.cash
+      if(cash){
+        const upcoming=(data.future_expenses||[]).filter(e=>e.day<=end).reduce((n,e)=>n+e.cents,0);const free=cash.balance-due-reserved-cash.buffer-upcoming
+        p.append(node('strong',usd(free),'spend-amount'),node('small',' Estimated through '+end+(next?' (payday included)':' (14 days)')))
+        line(p,'Household cash',usd(cash.balance));line(p,'Unpaid bills and installments, including overdue', '− '+usd(due));if(upcoming)line(p,'Future-dated ledger expenses','− '+usd(upcoming));line(p,'Reserved for savings goals','− '+usd(reserved));line(p,'Everyday essentials buffer','− '+usd(cash.buffer))
+        if(free<0)p.append(node('p','Scheduled needs exceed available cash by '+usd(-free)+'.'))
+      }else p.append(node('p','Enter your household cash balance to calculate what is available after scheduled payments, savings, and essentials.'))
+      p.append(button(cash?'Update cash & buffer':'Set household cash',cashForm));return
+    }
+    const purchases=data.entries.filter(e=>e.kind==='expense'&&e.day.startsWith(month)&&isBaby(e.category))
+    const limits=data.limits.filter(l=>l.month===month&&isBaby(l.category)),spent=purchases.reduce((s,e)=>s+e.cents,0),limit=limits.reduce((s,l)=>s+l.cents,0)
+    const summary=panel('Baby spending this month');summary.append(node('strong',usd(spent),'spend-amount'),node('small',limit?' of '+usd(limit)+' budgeted':' recorded'))
+    const controls=node('div',undefined,'appearance-options');for(const mode of ['Log expense','Add recurring cost','Add pay-in-4 plan','Set category budget'])controls.append(button(mode,()=>babyForm(mode),mode==='Log expense'?'primary':'outline'));summary.append(controls)
+    const breakdown=panel('By category')
+    const cats=[...new Set([...purchases,...limits].map(e=>e.category))].sort()
+    for(const c of cats){const l=limits.find(l=>l.category===c);line(breakdown,c.slice(7),usd(purchases.filter(e=>e.category===c).reduce((s,e)=>s+e.cents,0))+(l?' / '+usd(l.cents):''))}
+    if(!cats.length)breakdown.append(node('p','Set a budget or log your first baby expense.'))
+    const due=panel('Baby bills and installments'),babyData={...data,schedules:data.schedules.filter(s=>isBaby(s.category)),plans:data.plans.filter(p=>isBaby(p.category))}
+    const last=new Date(Date.UTC(Number(month.slice(0,4)),Number(month.slice(5,7)),0)).toISOString().slice(0,10)
+    const scheduled=HouseholdPlanner.events(babyData,month+'-01',last)
+    if(!scheduled.length)due.append(node('p','No baby payments scheduled this month.'))
+    for(const r of scheduled)line(due,r.title,r.day+' · '+usd(r.cents)+(r.done?' · Recorded':' · Due'))
+    const ledger=panel('Baby transactions')
+    if(!purchases.length)ledger.append(node('p','No baby expenses recorded this month.'))
+    for(const e of purchases)line(ledger,e.description,e.day+' · '+usd(e.cents))
+    goals(true)
+  }
+  return {show}
+})()
+
+function demoLedger(){return data.entries.filter(e=>e.day<=today).reduce((n,e)=>n+(e.kind==='income'?e.cents:-e.cents),0)}
+function demoFamily(){
+ if(!data.familyInitialized){
+   data.familyInitialized=true
+   data.entries.unshift({id:'baby-diapers',kind:'expense',description:'Diapers and wipes',category:'Baby / Diapers & wipes',day:today,cents:3249,who:'Sam',updated:'Sam'})
+   data.limits.push({month:current,category:'Baby / Diapers & wipes',cents:9500})
+   data.schedules.push({id:'baby-care',kind:'bill',title:'Childcare',category:'Baby / Childcare',cents:17500,start_day:today,cadence:'Weekly'})
+   data.schedules.push({id:'pay-demo-sam',kind:'payday',title:'Sam’s paycheck',cents:165000,start_day:new Date(Date.parse(today+'T00:00:00Z')+14*86400000).toISOString().slice(0,10),cadence:'Every two weeks'})
+   data.goals=[{id:'baby-fund',title:'Baby emergency fund',baby:true,target:200000,reserved:30000,revision:1}]
+   data.cashOffset=210000-demoLedger();data.buffer=25000
+ }
+ data.future_expenses=data.entries.filter(e=>e.day>today&&e.kind==='expense');data.cash={balance:data.cashOffset+demoLedger(),buffer:data.buffer}
+}
+async function familyAction(path,method,body){
+ const id=crypto.randomUUID()
+ if(path==='cash'){data.cashOffset=body.balance-demoLedger();data.buffer=body.buffer}
+ else if(path==='goals'){data.goals.push({...body,id,revision:1})}
+ else if(path.startsWith('goals/')&&method==='DELETE'){data.goals=data.goals.filter(g=>g.id!==path.slice(6).split('?')[0]);body={title:'savings goals'}}
+ else if(path.startsWith('goals/')){const goal=data.goals.find(g=>g.id===path.slice(6).split('?')[0]);Object.assign(goal,body,{revision:goal.revision+1})}
+ else if(path==='entries'){data.entries.unshift({...body,id,who:'Alex',updated:'Alex'})}
+ else if(path==='schedules'){data.schedules.push({...body,id})}
+ else if(path==='plans'){data.plans.push({...body,id})}
+ else if(path==='limits'){const existing=data.limits.find(l=>l.month===body.month&&l.category===body.category);if(existing)Object.assign(existing,body);else data.limits.push(body)}
+ data.history.unshift('Updated '+(body.title||body.description||body.purchase||body.category||'household cash'));save();render()
+}
+function render(){
+ data.plans??=defaultPlans();data.payments??=[];data.schedules??=seedSchedule();data.settlements??=[];demoFamily()
+ const m=by('month').value,rows=data.entries.filter(e=>e.day.startsWith(m)).sort((a,b)=>b.day.localeCompare(a.day)),limits=data.limits.filter(l=>l.month===m)
+ by('nav').replaceChildren();for(const t of ['Payday','Calendar','Overview','Baby','Goals','Transactions','Settings']){const b=button(t,()=>{page=t;render()});if(t===page)b.setAttribute('aria-current','page');by('nav').append(b)}
+ by('heading').textContent=page==='Overview'?'Balances & plans':page==='Payday'?'Payday timeline':page==='Calendar'?'Payment calendar':page;by('month').hidden=['Settings','Goals','Payday'].includes(page);by('content').replaceChildren()
+ if(['Payday','Baby','Goals'].includes(page)){const area=el('div');by('content').append(area);FamilyBudget.show(area,data,page,m,today,familyAction);if(page!=='Payday')return}
+ if(page==='Payday'||page==='Calendar'){const area=el('div');by('content').append(area);HouseholdPlanner.show(area,data,page,m,today,plannerAction);return}
+ if(page==='Overview'){renderPlans();const total=k=>rows.filter(e=>e.kind===k).reduce((s,e)=>s+e.cents,0),budget=limits.reduce((s,l)=>s+l.cents,0),card=el('section',undefined,'summary'),out=el('div'),dl=el('dl')
+ out.append(el('small','Monthly budget remaining'),el('strong',money(budget-total('expense'))),el('span','of '+money(budget)+' planned'));for(const k of ['income','expense'])dl.append(el('dt',k==='income'?'Income':'Expenses'),el('dd',money(total(k))));card.append(out,dl);by('content').append(card);const upcoming=el('div');by('content').append(upcoming);HouseholdPlanner.show(upcoming,data,'Overview',m,today,plannerAction)
+ const p=panel('Category budgets',button('Set budget',()=>openForm('limit'),'outline'))
+ for(const category of [...new Set([...limits.map(l=>l.category),...rows.filter(e=>e.kind==='expense').map(e=>e.category)])].sort()){const limit=limits.find(l=>l.category===category),spent=rows.filter(e=>e.kind==='expense'&&e.category===category).reduce((s,e)=>s+e.cents,0),n=el('div',undefined,'category'),r=el('div'),bar=el('progress');bar.max=limit?.cents||1;bar.value=spent;bar.setAttribute('aria-label',category);r.append(el('b',category),el('span',money(spent)+' / '+(limit?money(limit.cents):'Unbudgeted')));n.append(r,bar);p.append(n)}}
+ if(page!=='Settings'){const p=panel(page==='Overview'?'Recent transactions':'Monthly transactions',button('+ Add entry',()=>openForm('entry'),'primary'));if(!rows.length)p.append(el('p','No transactions for this month.'));for(const e of (page==='Overview'?rows.slice(0,5):rows)){const b=button('',()=>openForm('entry',e),'transaction'),s=el('span');s.append(el('b',e.description),el('small',e.day+' · '+e.category));b.append(s,el('strong',(e.kind==='income'?'+':'−')+money(e.cents),e.kind));p.append(b)}}
+ else{const appearance=panel('Appearance');HouseholdPlanner.appearance(appearance);const p=panel('Household members',button('Add or rename member',()=>openForm('member'),'outline'));for(const [n,l] of data.members)line(p,n,l);const h=panel('Recent activity');if(!data.history.length)h.append(el('p','Changes you make in this preview appear here.'));for(const v of data.history)line(h,v,'Alex')}
+}
+function openForm(type,item){mode=type;edit=item;by('formTitle').textContent=type==='limit'?'Set category budget':type==='member'?'Household member':item?'Edit transaction':'Add transaction';by('fields').replaceChildren()
+ function field(label,key,kind,val){const l=el('label',label),input=el(kind==='select'?'select':'input');input.name=key;input.required=true;if(kind==='select'){for(const k of ['expense','income']){const o=el('option',k);o.value=k;input.append(o)}}else input.type=kind;if(kind==='number'){input.step='.01';input.min=type==='limit'?0:.01}input.value=val??'';l.style.marginBottom='10px';l.append(input);by('fields').append(l)}
+ if(type==='entry'){field('Type','kind','select',item?.kind||'expense');field('Description','description','text',item?.description);field('Date','day','date',item?.day||(by('month').value===current?today:by('month').value+'-01'))}
+ if(type==='member'){field('Display name','name','text');field('Tailscale login','login','text')}else{field('Category','category','text',item?.category);field('Amount (USD)','amount','number',item?item.cents/100:'')}
+ if(item)by('fields').append(el('small','Added by '+item.who+' · Last edited by '+item.updated))
+ by('remove').hidden=!item;by('editor').showModal()}
+by('close').onclick=()=>by('editor').close()
+function finish(msg){data.history.unshift(msg);save();by('editor').close();render()}
+by('form').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),amount=Math.round(Number(v.amount)*100)
+ if(mode==='entry'&&edit&&(data.payments?.some(p=>p.entry_id===edit.id)||data.settlements?.some(s=>s.entry_id===edit.id))){alert('Delete this linked transaction and record it again to correct it.');return} if(mode==='entry'){const row=edit||{id:String(Date.now()),who:'Alex'};Object.assign(row,{description:v.description,kind:v.kind,day:v.day,category:v.category,cents:amount,updated:'Alex'});if(!edit)data.entries.unshift(row);finish((edit?'Edited':'Added')+' entry · '+row.description)}
+ else if(mode==='limit'){const month=by('month').value,old=data.limits.find(l=>l.month===month&&l.category===v.category);if(old)old.cents=amount;else data.limits.push({month,category:v.category,cents:amount});finish('Set budget · '+v.category)}
+ else{const old=data.members.find(m=>m[1]===v.login);if(old)old[0]=v.name;else data.members.push([v.name,v.login]);finish('Saved member · '+v.name)}}
+by('remove').onclick=()=>{if(confirm('Delete this sample transaction?')){data.settlements=(data.settlements||[]).filter(s=>s.entry_id!==edit.id);data.payments=(data.payments||[]).filter(p=>p.entry_id!==edit.id);data.entries=data.entries.filter(row=>row.id!==edit.id);finish('Deleted entry · '+edit.description)}}
+by('reset').onclick=()=>{if(confirm('Reset preview changes to the sample budget?')){data=seed();save();by('month').value=current;render()}}
+render()
+</script></body></html>

@@ -1,0 +1,4 @@
+CREATE TABLE members(login TEXT PRIMARY KEY, name TEXT NOT NULL, created_by TEXT NOT NULL, updated_by TEXT NOT NULL);
+CREATE TABLE entries(id TEXT PRIMARY KEY, day TEXT NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('income','expense')), category TEXT NOT NULL, description TEXT NOT NULL, cents INTEGER NOT NULL CHECK(cents>0), created_by TEXT NOT NULL REFERENCES members(login), updated_by TEXT NOT NULL REFERENCES members(login), revision INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE limits(month TEXT NOT NULL, category TEXT NOT NULL, cents INTEGER NOT NULL CHECK(cents>=0), created_by TEXT NOT NULL REFERENCES members(login), updated_by TEXT NOT NULL REFERENCES members(login), PRIMARY KEY(month,category));
+CREATE TABLE history(id INTEGER PRIMARY KEY, at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, actor TEXT NOT NULL, action TEXT NOT NULL, item TEXT NOT NULL);

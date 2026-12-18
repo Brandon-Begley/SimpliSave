@@ -1,0 +1,16 @@
+services:
+  budget:
+    build: .
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      INITIAL_LOGIN: ${INITIAL_LOGIN:?Set INITIAL_LOGIN in .env}
+      TZ: ${TZ:-UTC}
+    volumes:
+      - ./data:/app/data
+      - ./backups:/app/backups
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:8080/healthz',headers={'Tailscale-User-Login':os.environ['INITIAL_LOGIN']}),timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

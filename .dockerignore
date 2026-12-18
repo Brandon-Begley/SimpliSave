@@ -1,0 +1,7 @@
+data
+backups
+.env
+.git
+ui/node_modules
+ui/dist
+__pycache__

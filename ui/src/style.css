@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{color:#20382f;background:#f5f4eb;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:1024px;margin:auto;padding:0 clamp(16px,5vw,56px)}
+header{background:#183e31;color:#f5f4eb;padding:18px 0}.brand{font:600 clamp(20px,4vw,28px) Georgia,serif;white-space:nowrap}.brand i{color:#d7ed9f;font-style:normal;margin-right:5px}.identity{max-width:40%;overflow-wrap:anywhere;text-align:right;font-size:13px}
+nav{display:flex;gap:clamp(9px,4vw,32px);border-bottom:1px solid #c5cbbd}nav button{padding:16px 0 12px;border-bottom:3px solid transparent;color:#526456}nav button[aria-current]{border-color:#386248;color:#173e2e;font-weight:700}
+main{padding-bottom:48px!important}.heading,.sectionhead,.category>div,.transaction{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.heading{margin:30px 0 18px}h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(35px,6vw,56px);letter-spacing:-.045em}h2{font-size:clamp(23px,3.4vw,30px);letter-spacing:-.035em}.heading input{width:auto}
+.summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;background:#193f32;color:#fffdf2;padding:clamp(24px,5vw,48px);border-radius:18px}.summary strong{display:block;color:#daf0ab;font:normal clamp(36px,7vw,72px)/1.2 Georgia,serif}.summary small,.summary span{color:#d4e0cb}.summary dl{display:grid;grid-template-columns:auto auto;gap:8px 20px}.summary dd{font-variant-numeric:tabular-nums;text-align:right}
+.panel{background:#fffef8;border:1px solid #d3d7c9;border-radius:16px;margin:18px 0;padding:clamp(16px,3vw,32px)}.sectionhead{margin-bottom:14px}.panel p{color:#546356;margin:12px 0}.primary,.outline{display:inline-block;border-radius:8px;padding:9px 16px;font-weight:600}.primary{background:#214d39;color:white}.outline{border:1px solid #a8b5a5}.category,.member{padding:12px 0;border-bottom:1px solid #e2e6db}.category span,small{color:#566558;font-size:.84rem}.category progress{width:100%;height:8px;accent-color:#568357}.transaction{width:100%;padding:14px 0;border-top:1px solid #e2e6db;text-align:left}.transaction span{flex:1;overflow-wrap:anywhere}.transaction small,.member small{display:block}.income{color:#346f42}.expense{color:#754637}button,a{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #628e70;outline-offset:2px}
+form{display:grid;gap:14px;margin-top:16px}label{display:grid;gap:4px;font-weight:600;font-size:.9rem}input,select{max-width:100%;min-width:0;width:100%;border:1px solid #b4bfaf;border-radius:7px;background:white;color:#20382f;padding:9px 11px;font-size:16px}.notice{padding:12px 16px;background:#e1ebce;border-radius:8px}.notice button{text-decoration:underline}.danger{color:#934438;text-align:left}button:disabled{opacity:.55}
+dialog{position:fixed;inset:0;margin:auto;border:1px solid #bec7b8;border-radius:16px;width:min(440px,94vw);max-height:92dvh;overflow:auto;padding:24px;color:inherit;background:#fffef8}dialog::backdrop{background:#0a2118aa}dialog form{margin:0}.member,.category,.notice{overflow-wrap:anywhere}
+
+.plan-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0 22px}
+.plan-totals>div{padding:14px 16px;background:#f2f5fc;border-radius:12px}
+.plan-totals>div:first-child{background:#ecebff;color:#403893}
+.plan-totals small,.plan-totals strong,.plan-card small{display:block}
+.plan-totals strong{font:650 clamp(19px,3vw,29px)/1.4 system-ui}
+.plan-card{border:1px solid #d8deea;border-radius:12px;margin-top:12px;overflow:hidden}
+.plan-card summary{list-style:none;cursor:pointer;background:#f8f9fc;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.plan-card summary::after{content:'+';color:#5950a9}.plan-card[open] summary::after{content:'−'}.plan-card summary>span{flex:1}
+.plan-card summary>span,.plan-row span{min-width:0;overflow-wrap:anywhere}
+.plan-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 15px;border-top:1px solid #e4e7ef}
+.plan-row span{flex:1;min-width:105px}.plan-row button{padding:7px 11px;font-size:.85rem}
+.installment-panel form label+label{margin-top:8px}
+:root{background:#f5f6fa;color:#222a40}header{background:#242441;color:#fff}
+.brand,h1,h2,.summary strong{font-family:system-ui,sans-serif}.brand{letter-spacing:-.045em}.brand i{color:#bcb6ff}
+h1,h2{font-weight:650}h1{font-size:clamp(32px,5vw,46px)}h2{font-size:clamp(21px,3vw,26px)}
+.panel,dialog{background:#fff;border-color:#dbe0eb}.panel{box-shadow:0 3px 12px #25365508}
+.primary{background:#5345a7;color:white}.outline{border-color:#bfc3d6}
+.summary{background:#302e51}.summary strong{color:#e1dcff}.summary small,.summary span{color:#e3e1ef}
+nav button[aria-current]{border-color:#6354b1;color:#453897}
+small,.category span{color:#586278}.income{color:#19705f}.expense{color:#874328}
+.preview,.notice{background:#e9e6fa;color:#3c3565}
+nav{overflow-x:auto;white-space:nowrap;scrollbar-width:thin}nav button{flex-shrink:0}
+.planner-toolbar,.appearance-options{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.planner-toolbar{justify-content:flex-end}.planner-fields{display:grid;gap:12px}
+.agenda-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #c6cbda80;flex-wrap:wrap}
+.agenda-row>div:first-child,.agenda-row>b:first-child{flex:1;min-width:112px}.agenda-row small{display:block}
+.agenda-row.payday>strong{color:#137058}.agenda-row.installment>strong{color:#5844a3}.agenda-row button{font-size:.85rem}
+.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.weekday{font-size:.78rem;text-align:center;padding:6px 0}
+.day-cell{min-height:74px;padding:6px;text-align:left;display:flex;align-items:start;flex-direction:column;gap:3px;background:#fff;color:inherit;border:1px solid #c9ccda;border-radius:8px}
+.day-cell[aria-pressed=true],.appearance-options [aria-pressed=true]{outline:2px solid #6955bb;outline-offset:-2px;background:#e9e5ff}
+.event-tag{font-size:.67rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 4px;border-radius:3px;background:#f9e2ca;color:#693b17}
+.event-tag.payday{background:#d2edde;color:#145637}.event-tag.installment{background:#e5dffb;color:#503a88}
+details.panel>summary{cursor:pointer;font-weight:600}
+[data-appearance="Dark"]{color-scheme:dark;background:#141823;color:#e7ebf3}
+[data-appearance="Dark"] :is(.panel,dialog,.day-cell,input,select){background:#202636;color:#edf0f7;border-color:#41495d}
+[data-appearance="Dark"] :is(.plan-totals>div,.plan-card summary,.notice,.preview){background:#30354c;color:#f2efff}
+[data-appearance="Dark"] :is(small,.category span,.panel p,nav button){color:#bbc5d8}
+[data-appearance="Dark"] :is(.income,.agenda-row.payday>strong){color:#89d8b9}
+[data-appearance="Dark"] :is(.expense,.agenda-row.installment>strong){color:#d9b9ff}
+[data-appearance="Dark"] .event-tag{color:#432f37}
+[data-appearance="Dark"] :is([aria-pressed=true],nav button[aria-current]){background:#373253;color:#ede6ff}
+[data-appearance="Dark"] .panel{padding:16px;margin:12px 0}[data-appearance="Dark"] .agenda-row{padding:9px 0}
+[data-appearance="Soft"]{background:#fcf5f0;color:#483f48;font-size:17px}
+[data-appearance="Soft"] :is(header,.summary){background:#675369}
+[data-appearance="Soft"] .panel{background:#fffaf7;border-color:#ecd9d2;border-radius:22px}
+[data-appearance="Soft"] :is(.preview,.plan-totals>div,.plan-card summary){background:#f4e7e1;color:#4e4149}
+[data-appearance="Soft"] .primary{background:#755a70}
+[data-appearance="Soft"] :is(button,input,select){min-height:44px}
+@media(max-width:550px){nav{gap:15px;font-size:.87rem}.day-cell{padding:4px;min-height:62px}.month-grid{gap:2px}.event-tag{font-size:.63rem}.agenda-row{gap:7px}.agenda-row button{padding:7px}.plan-totals{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}}
+.spend-amount{display:block;font-size:clamp(32px,6vw,58px);font-weight:650;letter-spacing:-.055em;margin:8px 0}.spend-amount~button{margin-top:12px}
