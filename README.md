@@ -4,7 +4,25 @@ SimpliSave helps a household plan spending between paychecks. Track bills, pay-i
 
 To try the sample household, download and open [Preview.html](Preview.html) in your browser. The demo saves changes in that browser. Open Banks to try the review queue with sample data. Plaid is available only in the self-hosted app. The self-hosted app below uses SQLite and shares changes between household members over Tailscale.
 
-## First install from Windows over SSH
+## First install in a Proxmox Docker container
+
+Choose this option for an existing Linux LXC running Docker with the Compose v2 plugin, Python 3 and tar. From Windows PowerShell in this Git checkout, specify the Proxmox SSH destination, numeric CT ID and expected short hostname. Replace the example values with yours. Use an account that can run `pct exec` as root and verify the SSH fingerprint. Add `-CheckOnly` to check the local archive without connecting.
+
+```powershell
+.\Deploy-SimpliSave.ps1 -Target root@proxmox -GuestId 123 -GuestName apps
+```
+
+The launcher checks the guest name and streams committed files into a new `/opt/simplisave` directory inside that guest. It runs a dedicated Tailscale container alongside the app. Neither container publishes a host port. The app listens only on their shared loopback interface. There is no need to change an existing gateway, install Tailscale on Proxmox or pass a TUN device through to the guest.
+
+1. Enable MagicDNS and HTTPS certificates in your tailnet. Enter your own Tailscale login email at the installer prompt.
+2. Follow the printed Tailscale link to register the new device. Approve the device if required and restrict access to its HTTPS port 443 to your household in the tailnet policy. The installer uses [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve) and refuses a public Funnel on that port.
+3. Keep Tailscale connected on your PC for the final HTTPS check. Open the printed URL and [add your partner](#add-your-partner). Use the actual URL, including the trailing slash, for Plaid.
+
+If installation stops after extraction, use the guest console as root. Run `cd /opt/simplisave`, resolve the reported issue and retry `python3 deploy_guest.py`. To inspect services use `docker compose -f compose.guest.yaml ps`. If only the client check failed, try the printed URL after checking device approval, HTTPS and the signed-in identity. The Windows launcher refuses to overwrite an existing directory.
+
+For upgrades, back up the database and keep `.env`, `data`, `backups` and the `simplisave_tailnet-state` Docker volume private and intact. Replace the source files in place and rerun `python3 deploy_guest.py`. Use `docker compose -f compose.guest.yaml down` to stop the guest stack without deleting the device identity. Avoid `down -v`.
+
+## First install from Windows on a Linux host already running Tailscale
 
 Use a trusted Linux host with Python 3, iproute2, Docker Engine with Compose v2, sudo and Tailscale already signed in. Use an untagged Tailscale client device for your household login. Enable MagicDNS and HTTPS certificates. Limit access to the new HTTPS port in your tailnet policy. Only trusted users should have shell access to the server.
 

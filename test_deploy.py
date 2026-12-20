@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 
 import deploy_tailnet as deploy
+import deploy_guest as guest
 
 
 class InstallTests(unittest.TestCase):
@@ -67,3 +68,79 @@ class InstallTests(unittest.TestCase):
                 self.assertEqual(Path(".serve-host").read_text().strip(), "node.test.ts.net")
             finally:
                 os.chdir(original)
+
+
+class GuestTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.addCleanup(os.chdir, Path.cwd())
+        self.addCleanup(os.umask, os.umask(0o077))
+        os.chdir(folder.name)
+        Path(".env.example").write_text("INITIAL_LOGIN=replace-with-your-tailnet-login\n")
+        for mock in (
+            patch.object(guest, "__file__", str(Path.cwd() / "deploy_guest.py")),
+            patch.object(os, "geteuid", return_value=0, create=True),
+            patch.object(guest.shutil, "which", return_value=None),
+            patch("builtins.print"),
+        ):
+            mock.start()
+            self.addCleanup(mock.stop)
+
+    def test_requires_private_namespace(self):
+        for unsafe in ({"ports": [8080]}, {"privileged": True}, {"network_mode": "host"}):
+            with self.assertRaises(ValueError):
+                guest.validate_stack({"services": {"budget": {"network_mode": "service:tailnet"},
+                                                    "tailnet": unsafe}})
+        with self.assertRaises(ValueError):
+            guest.validate_stack({"services": {"budget": {}, "tailnet": {}}})
+
+    def test_protects_hypervisor_and_existing_installations(self):
+        with patch.object(guest, "run", return_value="existing") as run:
+            with patch.object(guest.shutil, "which", return_value="/usr/bin/pveversion"):
+                with self.assertRaisesRegex(ValueError, "Proxmox"):
+                    guest.install()
+                run.assert_not_called()
+            with self.assertRaisesRegex(ValueError, "stack"):
+                guest.install()
+            run.side_effect = ["", "existing"]
+            with self.assertRaisesRegex(ValueError, "volume"):
+                guest.install()
+            Path("data").mkdir()
+            with self.assertRaisesRegex(ValueError, "Existing data"):
+                guest.install()
+            self.assertFalse(Path(".env").exists())
+
+    def test_rejects_public_route(self):
+        with patch.object(guest, "run", side_effect=[
+            '{"BackendState":"Running","Self":{"DNSName":"app.test.ts.net."}}',
+            '{"AllowFunnel":{"app.test.ts.net:443":true}}',
+        ]):
+            with self.assertRaisesRegex(ValueError, "Funnel"):
+                guest.private_route()
+            self.assertFalse(Path(".serve-host").exists())
+
+    def test_setup_and_retry_reuse_identity_and_route(self):
+        calls = []
+
+        def run(*args, output=False):
+            calls.append(args)
+            if "config" in args:
+                return '{"services":{"budget":{"network_mode":"service:tailnet"},"tailnet":{}}}'
+            if args[-3:] == ("serve", "status", "--json"):
+                if any("--bg" in c for c in calls):
+                    return '{"TCP":{"443":{"HTTPS":true}},"Web":{"app.test.ts.net:443":{"Handlers":{"/":{"Proxy":"http://127.0.0.1:8080"}}}}}'
+                return "{}"
+            if args[-2:] == ("status", "--json"):
+                return '{"BackendState":"Running","Self":{"DNSName":"app.test.ts.net."}}'
+            return ""
+
+        with patch.object(guest, "run", side_effect=run), \
+             patch("builtins.input", side_effect=["owner@example.com"]):
+            guest.install()
+            guest.install()
+        self.assertIn("INITIAL_LOGIN=owner@example.com", Path(".env").read_text())
+        self.assertIn("COMPOSE_FILE=compose.guest.yaml", Path(".env").read_text())
+        self.assertEqual(Path(".serve-host").read_text().strip(), "app.test.ts.net")
+        self.assertEqual(sum("--bg" in c for c in calls), 1)
+        self.assertFalse(any("reset" in c or "funnel" in c for c in calls))

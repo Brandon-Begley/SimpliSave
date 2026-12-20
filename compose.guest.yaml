@@ -1,0 +1,19 @@
+# A private Tailscale node for a shared Docker guest. No host ports or TUN device.
+services:
+  tailnet:
+    image: tailscale/tailscale:stable
+    hostname: simplisave
+    restart: unless-stopped
+    entrypoint: ["/usr/local/bin/tailscaled"]
+    command: ["--tun=userspace-networking", "--statedir=/var/lib/tailscale", "--socket=/tmp/ts.sock"]
+    volumes:
+      - tailnet-state:/var/lib/tailscale
+  budget:
+    extends:
+      file: compose.yaml
+      service: budget
+    network_mode: service:tailnet
+    depends_on:
+      - tailnet
+volumes:
+  tailnet-state:
