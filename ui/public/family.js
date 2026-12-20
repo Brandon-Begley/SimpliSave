@@ -130,5 +130,5 @@ const FamilyBudget = (() => {
     for(const e of purchases)line(ledger,e.description,e.day+' · '+usd(e.cents))
     goals(true)
   }
-  return {show}
+  return {show,dueThrough}
 })()

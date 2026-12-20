@@ -8,10 +8,14 @@ from typing import Annotated, Literal
 from uuid import UUID, uuid4
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StringConstraints
 
+import finance
+import household
+from bank_routes import router, bank_loop
+from banking import inbox, BankError, configured, environment
 from maintenance import backup_loop, database, initialize
 
 
@@ -19,15 +23,27 @@ from maintenance import backup_loop, database, initialize
 async def lifespan(app):
     initialize()
     task = asyncio.create_task(backup_loop())
+    banks = asyncio.create_task(bank_loop())
     try:
         yield
     finally:
+        banks.cancel()
+        with suppress(asyncio.CancelledError):
+            await banks
         task.cancel()
         with suppress(asyncio.CancelledError):
             await task
 
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
+app.include_router(router)
+
+
+@app.exception_handler(BankError)
+async def bank_error(request, error):
+    return JSONResponse({"detail": str(error)}, status_code=409, headers={"Cache-Control": "no-store"})
+
+
 Label = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
 Month = Annotated[str, Field(pattern=r"^[0-9]{4}-(0[1-9]|1[0-2])$")]
 Money = Annotated[int, Field(strict=True, ge=0, le=99999999999)]
@@ -44,6 +60,11 @@ class Entry(BaseModel):
     category: Label
     description: Label
     cents: Annotated[Money, Field(gt=0)]
+
+
+class EntryChange(Entry):
+    allocation: Label | None = None
+    planning_revision: int | None = Field(default=None, ge=0)
 
 
 class Limit(BaseModel):
@@ -117,7 +138,8 @@ class SavedCash(BaseModel):
 
 
 class Transfer(BaseModel):
-    version: Literal[1, 2, 3, 4]
+    version: Literal[1, 2, 3, 4, 5]
+    planning: finance.PlanSettings | None = None
     goals: list[SavedGoal] = Field(default_factory=list)
     cash: SavedCash | None = None
     entries: list[SavedEntry]
@@ -131,12 +153,16 @@ class Transfer(BaseModel):
 @app.middleware("http")
 async def identity(request: Request, call_next):
     headers = request.headers.getlist("tailscale-user-login")
-    if len(headers) != 1 or not headers[0].strip():
-        return JSONResponse({"detail": "Open this app through Tailscale Serve."}, 401)
-    actor = headers[0].strip().lower()
     with database() as db:
-        if not db.execute("SELECT 1 FROM members WHERE login=?", (actor,)).fetchone():
-            return JSONResponse({"detail": "This login is outside the household."}, 403)
+        actor, status = household.resolve_member(db, headers)
+    if not actor:
+        if request.url.path == "/" and "text/html" in request.headers.get("accept", ""):
+            return HTMLResponse(household.access_page(status, headers), status_code=status, headers={
+                "Cache-Control": "no-store",
+                "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'"
+            })
+        detail = "Open this app through Tailscale Serve." if status == 401 else "This login is outside the household."
+        return JSONResponse({"detail": detail}, status, headers={"Cache-Control": "no-store"})
     if request.method not in ("GET", "HEAD") and request.headers.get("x-budget-request") != "1":
         return JSONResponse({"detail": "Missing request header."}, 403)
     request.state.actor = actor
@@ -144,6 +170,13 @@ async def identity(request: Request, call_next):
     response.headers["Cache-Control"] = "no-store"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Content-Security-Policy"] = "default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+    if configured():
+        response.headers["Content-Security-Policy"] += (
+            "; script-src 'self' https://cdn.plaid.com/link/v2/stable/link-initialize.js"
+            "; frame-src https://cdn.plaid.com"
+            f"; connect-src 'self' https://{environment()}.plaid.com"
+        )
+    response.headers["Referrer-Policy"] = "no-referrer"
     return response
 
 
@@ -202,16 +235,34 @@ def health():
     return {"status": "ok"}
 
 
+@app.put("/api/planning")
+def planning(body: finance.Change, request: Request):
+    with database() as db:
+        db.execute("BEGIN IMMEDIATE")
+        if not finance.save(db, body):
+            raise HTTPException(409, "Household plans changed. Refresh before saving again.")
+        audit(db, request.state.actor, "Updated household plans", "Planning")
+    return {"ok": True}
+
+
 @app.get("/api/state")
-def state(request: Request, month: Month):
+def state(request: Request, month: Month, include_feed: bool = False):
     with database() as db:
         db.execute("BEGIN")
         cash = db.execute("SELECT * FROM cash_settings").fetchone()
-        return dict(actor=request.state.actor, members=rows(db, "SELECT * FROM members ORDER BY name"),
+        return dict(banks=inbox(db, request.state.actor, full=include_feed), actor=request.state.actor, members=rows(db, "SELECT * FROM members ORDER BY name"),
+                    planning=finance.context(db, month, date.today().isoformat()),
+                    trends=dict(month=month, today=date.today().isoformat(), rows=rows(db, """
+                        SELECT substr(day,1,7) AS month, kind, category, SUM(cents) AS cents,
+                               SUM(CASE WHEN substr(day,9,2)<=? THEN cents ELSE 0 END) AS through_day
+                        FROM entries
+                        WHERE day >= date(?, '-12 months') AND day <= ? AND day <= ?
+                        GROUP BY substr(day,1,7),kind,category
+                    """, (date.today().strftime("%d"), month+"-01", month+"-31", date.today().isoformat()))),
                     cash={"balance":cash["offset_cents"]+ledger_total(db),"buffer":cash["buffer"]} if cash else None,
                     goals=rows(db,"SELECT * FROM goals ORDER BY title"),
                     future_expenses=rows(db,"SELECT day,cents FROM entries WHERE kind='expense' AND day>?",(date.today().isoformat(),)),
-                    entries=rows(db, "SELECT * FROM entries WHERE day LIKE ? ORDER BY day DESC,rowid DESC", (month+"-%",)),
+                    entries=rows(db, "SELECT entries.*, EXISTS(SELECT 1 FROM bank_feed f WHERE f.entry=entries.id) AS bank FROM entries WHERE day LIKE ? ORDER BY day DESC,rowid DESC", (month+"-%",)),
                     limits=rows(db, "SELECT * FROM limits WHERE month=? ORDER BY category", (month,)),
                     plans=rows(db, "SELECT * FROM plans ORDER BY first_due"),
                     payments=rows(db, "SELECT * FROM payments"),
@@ -224,7 +275,7 @@ def state(request: Request, month: Month):
 def member(body: Member, request: Request):
     actor = request.state.actor
     login = body.login.lower()
-    if re.search(r"\s", login):
+    if re.search(r"\s", login) or login == "shared":
         raise HTTPException(422, "Use the exact Tailscale login.")
     with database() as db:
         db.execute("INSERT INTO members VALUES(?,?,?,?) ON CONFLICT(login) DO UPDATE SET name=excluded.name,updated_by=excluded.updated_by",
@@ -238,16 +289,20 @@ def entry_values(body):
 
 
 @app.post("/api/entries")
-def create_entry(body: Entry, request: Request):
+def create_entry(body: EntryChange, request: Request):
     actor, key = request.state.actor, str(uuid4())
     with database() as db:
         db.execute("INSERT INTO entries VALUES(?,?,?,?,?,?,?,?,1)", (key,*entry_values(body),actor,actor))
+        try:
+            finance.assign(db, key, body.kind, body.allocation, body.planning_revision)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from None
         audit(db, actor, "Added entry", body.description)
     return {"id": key}
 
 
 @app.put("/api/entries/{key}")
-def edit_entry(key: UUID, revision: int, body: Entry, request: Request):
+def edit_entry(key: UUID, revision: int, body: EntryChange, request: Request):
     with database() as db:
         if db.execute("SELECT 1 FROM settlements WHERE entry_id=?", (str(key),)).fetchone():
             raise HTTPException(409, "Delete this scheduled transaction and record it again to correct it.")
@@ -257,6 +312,10 @@ def edit_entry(key: UUID, revision: int, body: Entry, request: Request):
                              (*entry_values(body),request.state.actor,str(key),revision))
         if not changed.rowcount:
             raise HTTPException(409, "This entry changed. Reload before editing again.")
+        try:
+            finance.assign(db, key, body.kind, body.allocation, body.planning_revision)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from None
         audit(db, request.state.actor, "Edited entry", body.description)
     return {"ok": True}
 
@@ -356,6 +415,8 @@ def record_schedule(key: UUID, due: date, day: date, request: Request):
             income = row["kind"] == "payday"
             db.execute("INSERT INTO entries VALUES(?,?,?,?,?,?,?,?,1)",(entry,day.isoformat(),"income" if income else "expense","Paycheck" if income else row["category"],row["title"],row["cents"],actor,actor))
             db.execute("INSERT INTO settlements VALUES(?,?,?)",(str(key),due.isoformat(),entry))
+            if income:
+                finance.record_payday_owner(db, row, entry)
             audit(db, actor, "Recorded "+row["kind"], row["title"])
     return {"ok": True}
 
@@ -374,7 +435,7 @@ def export():
     with database() as db:
         db.execute("BEGIN")
         cash = rows(db,"SELECT offset_cents,buffer FROM cash_settings")
-        return JSONResponse(dict(version=4,cash=cash[0] if cash else None,goals=rows(db,"SELECT * FROM goals"), entries=rows(db,"SELECT * FROM entries"), limits=rows(db,"SELECT * FROM limits"),
+        return JSONResponse(dict(version=5,planning=finance.load(db)["settings"],cash=cash[0] if cash else None,goals=rows(db,"SELECT * FROM goals"), entries=rows(db,"SELECT * FROM entries"), limits=rows(db,"SELECT * FROM limits"),
                                  schedules=rows(db,"SELECT * FROM schedules"),settlements=rows(db,"SELECT * FROM settlements"),
                                  plans=rows(db,"SELECT * FROM plans"), payments=rows(db,"SELECT * FROM payments")),
                             headers={"Content-Disposition": 'attachment; filename="household-budget.json"'})
@@ -386,6 +447,8 @@ def restore(body: Transfer, request: Request):
     count = 0
     with database() as db:
         db.execute("BEGIN IMMEDIATE")
+        if body.planning and not finance.load(db)["revision"]:
+            count += int(finance.save(db, finance.Change(revision=0, settings=body.planning)))
         if body.cash and not db.execute("SELECT 1 FROM entries LIMIT 1").fetchone():
             count += db.execute("INSERT OR IGNORE INTO cash_settings VALUES(1,?,?,?)",(body.cash.offset_cents,body.cash.buffer,actor)).rowcount
         for goal in body.goals:

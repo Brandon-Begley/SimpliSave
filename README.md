@@ -1,8 +1,8 @@
-# Common Ledger
+# SimpliSave
 
-Common Ledger helps a household plan spending between paychecks. Track bills, pay-in-4 purchases, baby expenses, and savings goals in one shared ledger. Amounts use USD and are stored in integer cents.
+SimpliSave helps a household plan spending between paychecks. Track bills, pay-in-4 purchases, baby expenses, and savings goals in one shared ledger. Amounts use USD and are stored in integer cents.
 
-To try the sample household, download and open [Preview.html](Preview.html) in your browser. The demo saves changes in that browser. The self-hosted app below uses SQLite and shares changes between household members over Tailscale.
+To try the sample household, download and open [Preview.html](Preview.html) in your browser. The demo saves changes in that browser. Open Banks to try the review queue with sample data. Plaid is available only in the self-hosted app. The self-hosted app below uses SQLite and shares changes between household members over Tailscale.
 
 ## Install on Linux
 
@@ -29,9 +29,63 @@ Open the HTTPS URL printed by Serve from a signed-in user device. The hostname c
 
 Linux host networking lets the single container bind directly to `127.0.0.1:8080`. All routes, including static files and `/healthz`, require a mapped identity. The healthcheck uses the configured first login over loopback. Serve supplies identity headers for user devices. Requests from tagged clients have no user login.
 
+## Add your partner
+
+1. Give your partner access to this server through your tailnet policy. Each person should sign in to Tailscale with their own identity on their own device. The app uses [Tailscale Serve identity headers](https://tailscale.com/docs/features/tailscale-serve) for sign-in. A shared device signed into one Tailscale account identifies both people as that account.
+2. Open **Household** on the hosted app. Under **Household members**, enter their display name and exact Tailscale login. Check the login carefully before granting access. Both members can edit the shared ledger, plans and membership. Only the linked account holder sees their private Plaid balances and review queue.
+3. Share the household HTTPS link from that section with your partner. They open it with Tailscale connected. The sign-in help page shows the exact login if it has not yet been added. Adding a member here does not send an invitation or change tailnet permissions. Never share your credentials.
+
+**Household** shows recorded income, personal expenses, each contribution to shared expenses and remaining income for the selected month through today. Choose an income-based or equal split per month. With no recorded income the app uses equal shares. With one income, that person covers the full income-based share. Any unmatched pennies go to the largest fractional shares with ties broken by login. This is a budget calculation and does not create additional payments or move funds.
+
+Use **Add entry** to choose **Earned by** for income or **Expense for** for a shared or personal purchase. Existing expenses without explicit assignments default to Shared, including bank imports. Income defaults to the recording member. In **Income & expense assignments**, set the earner of each recurring paycheck and adjust already recorded entries, including bank imports. Changes to the earner of a schedule apply only to future recordings. Each entry keeps its original author. Personal assignments remain visible to both people.
+
+The local preview uses fictional profiles and browser storage. Switch **Sample profile** to try the two perspectives. This selector is absent from the hosted app and grants no real access.
+
+## Connect a bank
+
+Plaid is optional. Use a separate test deployment or empty test database for [Sandbox](https://plaid.com/docs/sandbox/test-credentials/). Sandbox imports are actual entries in whichever household database you use. They remain there if you switch environments.
+
+1. Back up the database before upgrading. Run `docker compose build` with your usual `INITIAL_LOGIN` configured. Generate one encryption key on the server and store a copy separately from the SQLite backups.
+
+   ```sh
+   docker compose run --rm --no-deps budget python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+   ```
+
+2. In the server's `.env` file, set `PLAID_ENV=sandbox`, `PLAID_CLIENT_ID` and `PLAID_SECRET` from [Plaid Dashboard](https://dashboard.plaid.com/developers/keys). Set `PLAID_TOKEN_KEY` to the generated value. Keep this key stable across rebuilds and restores. Restrict the file to the service administrator with `chmod 600 .env`. Never commit or paste secrets into the browser.
+3. For [OAuth banks](https://plaid.com/docs/link/oauth/), register the exact HTTPS root URL such as `https://budget.example.ts.net/` in Plaid's allowed redirect URIs and set `PLAID_REDIRECT_URI` to the same value, including the slash. Use your actual Serve hostname. Leave it blank only when testing non-OAuth institutions. Open Link in a browser that can return to the same tab with Tailscale connected. The tab retains a temporary Link token for this redirect.
+4. Run `docker compose up -d --build`. Open **Banks**, select **Connect with Plaid** and try First Platypus Bank with `user_good` and `pass_good` in Sandbox. Select **Sync now** to check for posted transactions. History can take several minutes. Test adding and skipping rows, then disconnect the test bank.
+5. For a real US bank, enable [Plaid Production access](https://plaid.com/docs/account/billing/) for Transactions and complete any required institution registrations. Check plan costs before connecting. Set `PLAID_ENV=production`, use the matching secret, configure the HTTPS redirect above and run `docker compose up -d` again. Sign in through Plaid Link. Use **Reconnect** for an existing connection to avoid importing the same account twice.
+
+### Review and reconcile
+
+Only the connecting member sees the bank feed in the app. The server requests 90 days of history, checks for updates about every six hours and retries initial history every five minutes. No public webhook or Funnel is needed. **Sync now** fetches changes already available from Plaid. **Refresh** reloads the local queue. Both the host and browser need internet access.
+
+The queue shows up to 100 posted USD transactions at a time, newest first. Positive Plaid amounts become expenses and negative amounts become income, including refunds. Adjust categories before adding, or select several rows to add or skip together. A possible duplicate means the same amount and direction within three days of a ledger entry. Check transfers, refunds, credit card payments and bills you already recorded. Skipped rows stay out of the ledger. Corrections and removals to accepted transactions prompt you to check the existing entry in Transactions. Edit or delete it there as needed, then dismiss the alert.
+
+Added entries are visible to all household members and affect budgets, exports and Payday cash immediately. After importing historical transactions, update the combined cash balance on Payday to avoid counting old activity twice. Banks displays private, cached USD balances from [Plaid Accounts](https://plaid.com/docs/api/accounts/) at each successful balance refresh. The time displayed is when the app checked the cache. Balances may be older and remain separate from Payday cash and shared net worth. Disconnecting revokes access and removes the private feed and bank attribution while retaining accepted ledger entries. Disconnect before changing Plaid environments or retiring the server.
+
+Access tokens are encrypted with Fernet. SQLite and its snapshots still contain transaction details, cached balances and masked account labels in plaintext. Protect the host, volumes, backups and Docker access. JSON exports omit connection credentials, sync cursors and the private feed. Use the SQLite snapshot and the original encryption key for a full restore.
+
+## Monthly trends
+
+Open Overview and choose a month. The 6M and 12M buttons set the range ending that month. Select a bar for income, expenses, net cash flow and the change in spending. For the current month, the comparison uses the same number of days in the prior month, up to its last day. Bars include recorded entries through today, excluding future entries and unreviewed bank activity. Filter by category and open the selected month?s transactions to inspect individual purchases. Clear the category chip to see everything.
+
+## Household planning
+
+- **Insights** shows a daily spending calendar and a household breakdown for the selected month. Under Assign expenses, choose Shared or a person. This changes the breakdown and leaves the entry author intact.
+- **Budget rollover** in Insights adds unused category money from the chosen start month to the following month. The base limit remains editable. Future carry is recalculated from budgets and expenses, with a floor of zero each month. Turn it off to return to base limits.
+- **Recurring charges** estimates weekly, biweekly, monthly or quarterly renewals from the last three charges at similar intervals for each merchant. Check the next estimated date and any price change. Hide false positives. These estimates never create bills or ledger entries.
+- **Merchant categories** shows suggestions for bank review. The app uses the most recent recorded entry of the same type with the same merchant name, ignoring case and repeated spaces. Matching and recurring charges use roughly 13 months of household entries.
+- **Payday** lets you enter an estimated daily spend and hypothetical purchase. The forecast uses the last 30 days of spending excluding linked payments, counts unpaid commitments through payday and lets planned everyday spending draw down the essentials buffer. A separate scenario includes the scheduled paycheck. Trying amounts never writes an expense.
+- **Goals** lets you put money into a savings bucket or release it. Reserves are part of household cash. No funds move between bank accounts.
+- **Wealth** tracks shared assets and debts. Add manual balances and optionally include Payday cash once. Save dated snapshots to compare net worth. The debt calculator compares [snowball and highest-interest-first payoff](https://files.consumerfinance.gov/f/documents/cfpb_ymyg-toolkit_reducing-debt-worksheet.pdf) with a constant monthly budget, interest rounded to cents, fixed minimum payments and no new charges. The estimates stop at 600 months. Recording a payment in the ledger does not change manual balances.
+- **Alerts** lists upcoming bills, overdue payments, budgets at or above 90%, price increases and bank issues. In the hosted app, supported browsers can opt into a count-only device reminder once a day when the app loads active alerts. There is no scheduled background push while the app is closed.
+
+Version 5 JSON exports include planning settings, manual balances and net worth history. Import restores the planning document only if the household has not saved one. The app rejects stale updates when someone else has saved a newer version. Private Plaid balances are excluded.
+
 ## Use the budget
 
-In Settings, enter the second member’s Tailscale login and display name. Both members can manage the budget and membership. To rename a member, save the same login with the new name. In Overview select a month and set each category’s budget. Use Add entry to record income or expenses. Select an existing transaction to edit, inspect its attribution, or delete it. Use matching category names to track spending against a limit.
+In Household, enter the second member’s Tailscale login and display name. Both members can manage the budget and membership. To rename a member in Settings, save the same login with the new name. In Overview select a month and set each category’s budget. Use Add entry to record income or expenses. Select an existing transaction to edit, inspect its attribution, or delete it. Use matching category names to track spending against a limit.
 
 Install from the browser’s app menu, or use Add to Home Screen on iOS. The app needs an active tailnet connection for financial data. Its service worker provides an offline reconnect page and keeps financial responses out of offline storage.
 
@@ -87,3 +141,8 @@ tailscale serve status
 ```
 
 Expect a healthy container, a single IPv4 loopback listener, and HTTP 401 from the direct request. On a household device, open the Serve URL, add a transaction, and verify the other member can view and edit it. An unmapped tailnet login should receive HTTP 403.
+
+
+## Development checks
+
+From the repository root, run `python -m unittest -v` with cryptography and Pydantic 2 installed, then `node --test ui/finance.test.mjs ui/household.test.mjs`. The tests use in-memory SQLite and mock Plaid responses. From `ui`, run `npm install` and `npm run build` to type-check and bundle the app. After editing the shared dashboard JS or CSS, run `python ui/update-preview.py` from the root to refresh the single-file preview.

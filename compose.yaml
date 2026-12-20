@@ -6,6 +6,11 @@ services:
     environment:
       INITIAL_LOGIN: ${INITIAL_LOGIN:?Set INITIAL_LOGIN in .env}
       TZ: ${TZ:-UTC}
+      PLAID_ENV: ${PLAID_ENV:-sandbox}
+      PLAID_CLIENT_ID: ${PLAID_CLIENT_ID:-}
+      PLAID_SECRET: ${PLAID_SECRET:-}
+      PLAID_TOKEN_KEY: ${PLAID_TOKEN_KEY:-}
+      PLAID_REDIRECT_URI: ${PLAID_REDIRECT_URI:-}
     volumes:
       - ./data:/app/data
       - ./backups:/app/backups

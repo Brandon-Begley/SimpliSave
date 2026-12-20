@@ -38,7 +38,7 @@ const HouseholdPlanner = (() => {
   }
   const themes=['Bright','Dark','Soft']
   function theme(value){
-    try{value=value||localStorage.getItem('ledger-appearance')||'Bright';localStorage.setItem('ledger-appearance',value)}catch{}
+    try{value=value||localStorage.getItem('ledger-appearance')||'Dark';localStorage.setItem('ledger-appearance',value)}catch{}
     document.documentElement.dataset.appearance=themes.includes(value)?value:'Bright'
   }
   function appearance(root){

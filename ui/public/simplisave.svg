@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512">
+  <title>SimpliSave</title>
+  <defs>
+    <linearGradient id="ink" x2=".8" y2="1">
+      <stop stop-color="#372c61"/>
+      <stop offset="1" stop-color="#201b37"/>
+    </linearGradient>
+    <linearGradient id="fold" x2=".4" y2="1">
+      <stop stop-color="#e1daff"/>
+      <stop offset="1" stop-color="#a994ff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ink)" d="M0 0H100V100H0Z"/>
+  <path fill="url(#fold)" d="M55 20H44a19 19 0 0 0 0 38h12a4 4 0 1 1 0 8H25a14 14 0 0 0 14 14h17a19 19 0 0 0 0-38H44a4 4 0 1 1 0-8h5a21 21 0 0 1 6-14Z"/>
+  <path fill="#6af1ca" d="M55 34c0-8 6-14 15-14h6c0 8-6 14-15 14Z"/>
+</svg>

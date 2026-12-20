@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Common Ledger · Local preview</title><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+DQogIDx0aXRsZT5TaW1wbGlTYXZlPC90aXRsZT4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJpbmsiIHgyPSIuOCIgeTI9IjEiPg0KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iIzM3MmM2MSIvPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjAxYjM3Ii8+DQogICAgPC9saW5lYXJHcmFkaWVudD4NCiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZvbGQiIHgyPSIuNCIgeTI9IjEiPg0KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2UxZGFmZiIvPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYTk5NGZmIi8+DQogICAgPC9saW5lYXJHcmFkaWVudD4NCiAgPC9kZWZzPg0KICA8cGF0aCBmaWxsPSJ1cmwoI2luaykiIGQ9Ik0wIDBIMTAwVjEwMEgwWiIvPg0KICA8cGF0aCBmaWxsPSJ1cmwoI2ZvbGQpIiBkPSJNNTUgMjBINDRhMTkgMTkgMCAwIDAgMCAzOGgxMmE0IDQgMCAxIDEgMCA4SDI1YTE0IDE0IDAgMCAwIDE0IDE0aDE3YTE5IDE5IDAgMCAwIDAtMzhINDRhNCA0IDAgMSAxIDAtOGg1YTIxIDIxIDAgMCAxIDYtMTRaIi8+DQogIDxwYXRoIGZpbGw9IiM2YWYxY2EiIGQ9Ik01NSAzNGMwLTggNi0xNCAxNS0xNGg2YzAgOC02IDE0LTE1IDE0WiIvPg0KPC9zdmc+DQo="><title>SimpliSave · Local preview</title><style>
 
 
 
@@ -12,7 +12,7 @@ main{padding-bottom:48px!important}.heading,.sectionhead,.category>div,.transact
 form{display:grid;gap:14px;margin-top:16px}label{display:grid;gap:4px;font-weight:600;font-size:.9rem}input,select{max-width:100%;min-width:0;width:100%;border:1px solid #b4bfaf;border-radius:7px;background:white;color:#20382f;padding:9px 11px;font-size:16px}.notice{padding:12px 16px;background:#e1ebce;border-radius:8px}.notice button{text-decoration:underline}.danger{color:#934438;text-align:left}button:disabled{opacity:.55}
 dialog{position:fixed;inset:0;margin:auto;border:1px solid #bec7b8;border-radius:16px;width:min(440px,94vw);max-height:92dvh;overflow:auto;padding:24px;color:inherit;background:#fffef8}dialog::backdrop{background:#0a2118aa}dialog form{margin:0}.member,.category,.notice{overflow-wrap:anywhere}
 
-h1,h2,dl,dd{margin:0}button{font:inherit;border:0;color:inherit;background:none}header .wrap{display:flex;justify-content:space-between;align-items:center}.preview{background:#e1ebce;font-size:.85rem;padding:8px 0}.preview .wrap{display:flex;align-items:center;justify-content:space-between}.preview button{text-decoration:underline}.member{overflow-wrap:anywhere}.transaction strong{white-space:nowrap}dialog button{margin-top:4px}
+h1,h2,dl,dd{margin:0}button{font:inherit;border:0;color:inherit;background:none}.preview{background:#e1ebce;font-size:.85rem;padding:8px 0}.preview .wrap{display:flex;align-items:center;justify-content:space-between}.preview button{text-decoration:underline}.member{overflow-wrap:anywhere}.transaction strong{white-space:nowrap}dialog button{margin-top:4px}
 .plan-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0 22px}
 .plan-totals>div{padding:14px 16px;background:#f2f5fc;border-radius:12px}
 .plan-totals>div:first-child{background:#ecebff;color:#403893}
@@ -60,17 +60,1296 @@ details.panel>summary{cursor:pointer;font-weight:600}
 [data-appearance="Soft"] :is(.preview,.plan-totals>div,.plan-card summary){background:#f4e7e1;color:#4e4149}
 [data-appearance="Soft"] .primary{background:#755a70}
 [data-appearance="Soft"] :is(button,input,select){min-height:44px}
-@media(max-width:550px){nav{gap:15px;font-size:.87rem}.day-cell{padding:4px;min-height:62px}.month-grid{gap:2px}.event-tag{font-size:.63rem}.agenda-row{gap:7px}.agenda-row button{padding:7px}.plan-totals{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}}.spend-amount{display:block;font-size:clamp(32px,6vw,58px);font-weight:650;letter-spacing:-.055em;margin:8px 0}.spend-amount~button{margin-top:12px}</style><body><div class="preview"><div class="wrap">Local preview · Sample data<button id="reset">Reset demo</button></div></div>
-<header><div class="wrap"><div class="brand"><i>▥</i> Common Ledger</div><span>Alex</span></div></header><main class="wrap"><nav id="nav"></nav><section class="heading"><h1 id="heading"></h1><input aria-label="Budget month" type="month" id="month"></section><div id="content"></div></main>
+@media(max-width:550px){nav{gap:15px;font-size:.87rem}.day-cell{padding:4px;min-height:62px}.month-grid{gap:2px}.event-tag{font-size:.63rem}.agenda-row{gap:7px}.agenda-row button{padding:7px}.plan-totals{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}}.spend-amount{display:block;font-size:clamp(32px,6vw,58px);font-weight:650;letter-spacing:-.055em;margin:8px 0}.spend-amount~button{margin-top:12px}
+/* BEGIN DASHBOARD */
+/* Shared dashboard and navigation */
+:root{--surface:#fff;--edge:#e2e3ec;--accent:#5945b2;--tint:#eeeaff;--muted:#646780;--ink:#212033;--page:#f5f5fa;--good:#13765f;--warn:#a44525}
+:root[data-appearance=Dark]{--surface:#1b1c23;--edge:#2d2e38;--accent:#b6a5ff;--tint:#302b47;--muted:#a4a5b6;--ink:#f5f5fa;--page:#101116;--good:#68dfbf;--warn:#ffb289}
+:root[data-appearance=Soft]{--surface:#fffaf7;--edge:#ecd9d2;--accent:#765370;--tint:#f3e2e3;--muted:#766577;--ink:#453647;--page:#fcf5f0}
+html:root{font:15px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--page);color:var(--ink);font-variant-numeric:tabular-nums}
+body,h1,h2,p{margin:0}
+button,a,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+button:hover,a:hover{filter:brightness(1.12)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--accent)}
+button:disabled{cursor:default;opacity:.55}
+[hidden]{display:none!important}
+:root header{position:fixed;inset:0 auto 0 0;width:228px;padding:0;background:var(--surface);border-right:1px solid var(--edge);color:inherit;z-index:2}
+header .wrap{display:flex;height:100%;flex-direction:column;padding:30px 17px 22px}
+.brand{display:flex;align-items:center;gap:10px;font:700 23px/1.1 "Segoe UI",system-ui;letter-spacing:-.055em;margin:0 5px 38px;white-space:nowrap}
+.brand img{display:block;width:36px;height:36px;border-radius:11px}
+.brand>span>span{color:var(--accent)}
+header nav{display:flex;flex-direction:column;border:0;gap:6px;overflow:auto;flex:1}
+svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+:root nav .tab{display:flex;align-items:center;gap:13px;border:0;border-radius:11px;padding:13px 15px;font-weight:500;color:var(--muted);font-size:15px}
+:root nav .tab:hover,:root nav .tab[aria-current]{background:var(--tint);color:var(--accent)}
+:root nav .tab[aria-current]{font-weight:650}
+.badge{margin-left:auto;border-radius:14px;background:#c1b3ff;color:#201939;font-size:12px;padding:1px 8px}
+.identity{display:block;max-width:none;text-align:left;padding:18px 12px 0;border-top:1px solid var(--edge);color:var(--muted)}
+.identity:before{display:inline-block;content:"";width:8px;height:8px;background:#55c99c;border-radius:50%;margin-right:9px}
+main.wrap{margin:0 auto;padding:0 clamp(22px,4vw,70px) 60px;max-width:1340px}
+body{padding-left:228px}
+.heading{margin:0;padding:30px 0 24px;justify-content:flex-start}
+h1{font-size:clamp(28px,3.3vw,38px);font-weight:650;margin-right:auto}
+h2{font-size:19px;letter-spacing:-.035em;font-weight:650}
+:root .panel,:root dialog{background:var(--surface);border:1px solid var(--edge);border-radius:20px;padding:clamp(18px,2.1vw,30px);box-shadow:none;margin:20px 0;min-width:0}
+:root dialog{margin:auto}
+:root small,:root .panel p,:root .category span{color:var(--muted);font-size:13px}
+:root .panel p{font-size:15px;line-height:1.6}
+:root .primary,.outline,.heading input{font-weight:600;font-size:14px;padding:11px 17px;border-radius:11px;white-space:nowrap}
+:root .primary{background:var(--accent);color:var(--surface)}
+:root[data-appearance=Dark] .primary{color:#1c1735}
+:root .outline,:root input,:root select{background:var(--surface);border:1px solid var(--edge);color:var(--ink)}
+:root input,:root select{border-color:color-mix(in srgb,var(--muted) 44%,transparent)}
+:root .heading input{border-color:var(--edge);max-width:190px}
+:root .text-btn{color:var(--accent);font-weight:600;font-size:14px}
+:root .text-btn:hover{text-decoration:underline}
+.dashboard{display:grid;grid-template-columns:1.04fr 1fr;gap:20px}
+.dashboard>*{min-width:0}
+:root .dashboard .panel{margin:0}
+.hero{background:radial-gradient(ellipse at 95% 90%,#a0f1d9,transparent 64%),linear-gradient(120deg,#c5beff,#a897fc);color:#211b3c;position:relative;isolation:isolate;border-radius:22px;overflow:hidden;padding:clamp(22px,2.2vw,34px);display:flex;flex-direction:column;font-weight:500;min-height:260px}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;width:95%;height:155%;right:-29%;top:-52%;background:repeating-radial-gradient(ellipse at center,transparent 0 6px,#fff6 6.4px 7px,transparent 7.5px 9px);border-radius:50%;transform:rotate(33deg);mask-image:linear-gradient(115deg,transparent 28%,#000)}
+.hero:after{right:-43%;top:-33%;transform:rotate(55deg)}
+.hero>strong{display:block;font-size:clamp(38px,4.2vw,62px);line-height:1.2;margin:5px 0;letter-spacing:-.055em;font-weight:650;overflow-wrap:anywhere}
+.hero>div:nth-child(3){font-size:14px}
+.hero .text-btn{color:inherit;text-align:left;text-decoration:underline}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:auto;padding-top:28px}
+.stats>div{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;min-width:0}
+.stats i,.tile{display:grid;place-items:center;width:36px;height:36px;grid-row:1/3;background:#ffffff73;border-radius:50%}
+.stats span{font-size:13px}
+.stats b{font-size:clamp(16px,1.5vw,21px);font-weight:650;letter-spacing:-.035em;overflow-wrap:anywhere}
+.pie{display:flex;align-items:center;gap:clamp(14px,2vw,30px);min-height:calc(100% - 40px)}
+.ring{width:45%;max-width:190px;aspect-ratio:1;border-radius:50%;padding:4.4%;background:var(--edge);flex:none;display:grid;grid-template-columns:100%}
+.ring>div{background:var(--surface);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow-wrap:anywhere;text-align:center}
+.ring b{font-size:clamp(15px,1.45vw,22px);letter-spacing:-.04em;max-width:100%}
+.legend{flex:1;min-width:0;font-size:14px}
+.legend>div{display:flex;align-items:center;gap:9px;margin:11px 0}
+.legend b{margin-left:auto;font-weight:600}
+.legend i{width:10px;height:10px;border-radius:50%;flex:none}
+.legend span,.bank-row,.agenda-row{overflow-wrap:anywhere}
+.sectionhead{margin-bottom:16px}
+.transaction{border:0;border-radius:10px;padding:10px 4px;gap:13px}
+.transaction:hover{background:var(--tint)}
+.transaction b,.category b,.transaction strong{font-weight:600}
+.transaction strong{letter-spacing:-.015em}
+.transaction span{min-width:85px}
+.tile{width:40px;height:40px;border-radius:13px;color:#bc98ff;background:#b586ff24}
+.tile.cart,.tile.down{color:var(--good);background:#53d8aa20}
+.tile.food,.tile.bolt{color:var(--warn);background:#ffa45e21}
+.tile.Baby{color:#ee80aa;background:#eb76ac21}
+:root .income{color:var(--good)}
+:root .expense{color:inherit}
+:root .over,:root .danger{color:var(--warn)}
+.category{border:0;padding:12px 0}
+.category>div{gap:6px}
+.track{width:100%;margin-top:10px;height:7px;border-radius:8px;overflow:hidden;background:var(--edge)}
+.track i{height:100%;border-radius:8px}
+.bank-cta{width:100%;display:flex;gap:10px;align-items:center;background:var(--tint);color:var(--accent);border-radius:12px;padding:12px 15px;font-weight:600;margin-top:16px;text-align:left}
+.bank-cta b{margin-left:auto}
+.bank-row{display:grid;grid-template-columns:20px 1fr auto minmax(110px,22%) auto auto;gap:14px;align-items:center;border-top:1px solid var(--edge);padding:16px 0}
+.bank-row.correction{display:flex;flex-wrap:wrap}
+.bank-row small{display:block}
+.bank-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.filters{display:grid;grid-template-columns:1fr minmax(140px,25%);gap:12px;margin-bottom:12px}
+:root .notice{background:var(--tint);color:var(--ink)}
+@media(max-width:1150px){
+  body{padding:0}
+  :root header{position:static;width:100%;border:0;border-bottom:1px solid var(--edge)}
+  header .wrap{display:grid;grid-template-columns:1fr auto;gap:15px;padding:18px 4vw 12px;max-width:none}
+  .brand,.identity{margin:0;border:0;padding:0;align-self:center}
+  header nav{grid-area:2/1/3/3;flex-direction:row;gap:3px}
+  :root nav .tab{padding:10px;gap:7px;font-size:14px}
+}
+@media(max-width:890px),(min-width:1151px) and (max-width:1199px){
+ .dashboard{grid-template-columns:1fr}
+ .hero{min-height:232px}
+ .ring{width:41%;padding:0;place-items:center}
+ .ring>div{width:80%;height:80%}
+ .legend{max-width:340px}
+ .pie{justify-content:space-evenly}
+}
+@media(max-width:680px){
+ main.wrap{padding:0 15px}
+ .heading{padding:20px 0 16px;gap:9px}
+ .heading h1{font-size:25px}
+ :root .heading input{font-size:13px;max-width:153px;padding:9px}
+ :root .heading .primary{font-size:13px;padding:10px 12px}
+ .dashboard{gap:14px}
+ .legend,.category,.transaction{font-size:14px}
+ .legend>div{gap:6px}
+ .bank-row{grid-template-columns:24px 1fr auto auto;gap:10px}
+ .bank-row>div{grid-column:2/4}
+ .bank-row input:not([type=checkbox]){grid-column:1/3}
+ .filters{grid-template-columns:1fr}
+ .stats{gap:6px}
+ .stats>div{column-gap:5px}
+ .stats i{width:28px;height:28px}
+ .identity{max-width:36vw;text-align:right}
+}
+@media(max-width:450px){
+ .heading h1{flex-basis:100%}
+ .heading .primary{margin-left:auto}
+ .pie{gap:10px}
+ .legend{font-size:12px}
+ .ring b{font-size:13px}
+ .ring small{font-size:11px}
+ .stats b{font-size:15px}
+ .hero{padding:20px}
+}
+
+/* Keep bulk actions in reach while reviewing long feeds. */
+.bank-actions{position:sticky;top:0;z-index:1;padding:10px 0;background:var(--surface);border-bottom:1px solid var(--edge)}
+.bank-row:has(input:checked){background:var(--tint)}
+.bank-row .text-btn{white-space:normal;overflow-wrap:anywhere}
+:root .plaid-shortcut{color:var(--accent);background:var(--tint);border-color:transparent}
+.plaid-guide{margin-top:16px;padding:18px;border-radius:14px;background:var(--page);overflow-wrap:anywhere}
+.trends{grid-column:1/-1}
+.trend-options,.trend-range,.trend-key,.trend-detail{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.trend-options{flex:1;justify-content:flex-end;min-width:min(100%,260px)}
+.trend-options select{max-width:210px;min-width:115px;flex:1;font-size:14px;padding:7px 10px}
+.trend-range{border:1px solid var(--edge);padding:3px;gap:2px;border-radius:10px}
+.period{font-size:13px;font-weight:600;border-radius:7px;padding:6px 11px}
+.period[aria-pressed=true]{color:var(--accent);background:var(--tint)}
+.trend-key{font-size:13px;color:var(--muted);margin:4px 0 14px;overflow-wrap:anywhere}
+.trend-key small{margin-left:auto}
+.trend-key span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}
+.expense-key:before,.expense-bar{background:var(--accent)}
+.income-key:before,.income-bar{background:var(--good)}
+.trend-scroll{overflow-x:auto}
+.trend-chart{display:grid;grid-template-columns:repeat(var(--months),minmax(37px,1fr));background:repeating-linear-gradient(var(--edge) 0 1px,transparent 1px 40px) top/100% 161px no-repeat}
+.trend-month{color:var(--muted);font-size:13px;font-weight:600;padding-bottom:7px;border-radius:9px}
+.trend-month:focus-visible{outline-offset:-2px}
+.trend-month[aria-pressed=true],.trend-month:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.trend-plot{height:160px;margin-bottom:8px;display:flex;align-items:end;justify-content:center;gap:4px;padding-top:10px}
+.trend-plot i{border-radius:5px 5px 0 0;width:22%;max-width:25px}
+.trend-detail{justify-content:space-between;border-top:1px solid var(--edge);padding-top:14px;margin-top:14px;overflow-wrap:anywhere}
+.trend-detail small,.trend-detail strong{display:block}
+.trend-detail strong{font-size:22px;letter-spacing:-.04em}
+@media(max-width:680px){
+  .heading h1{flex-basis:100%}
+  :root .heading .plaid-shortcut{padding:10px;font-size:13px}
+  .trend-options{justify-content:space-between}
+  .trend-chart{grid-template-columns:repeat(var(--months),minmax(32px,1fr))}
+  .trend-month{font-size:12px}
+  .trend-plot{gap:3px}
+}
+@media(max-width:425px){
+  :root .heading input{max-width:calc(100% - 115px)}
+  .heading .plaid-shortcut{order:3;flex:1}
+}
+.quick-links{display:grid;grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.quick-link{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;text-align:left;border:1px solid var(--edge);background:var(--surface);padding:16px;border-radius:15px}
+.quick-link:hover{background:var(--tint)}
+.quick-link svg{color:var(--accent)}
+.finance-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));align-items:end;gap:14px;margin:18px 0}
+.finance-fields label,.finance-fields select{min-width:0;max-width:100%}
+.finance-fields>button{min-height:45px}
+.heatmap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:18px 0;text-align:center}
+.heat-cell{font-size:14px;font-weight:600;min-height:40px;background:var(--page);border-radius:9px}
+.heat-cell[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
+.panel details>summary{cursor:pointer;font-weight:600;color:var(--accent);padding:10px 0}
+.panel .agenda-row>select{width:auto;max-width:min(210px,100%)}
+.panel .agenda-row>strong,.plan-totals>div{overflow-wrap:anywhere;min-width:0}
+.couple-summary{grid-column:1/-1}
+.couple-grid,.split-totals{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));overflow-wrap:anywhere}
+.couple-summary .couple-grid{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+.couple-summary .couple-grid>div{border-left:4px solid var(--accent);padding-left:16px}
+.couple-summary .couple-grid>div:nth-child(even){border-color:var(--good)}
+.couple-grid strong{display:block;font-weight:650;font-size:clamp(22px,3vw,32px);letter-spacing:-.04em}
+.split-totals{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 22px}
+.split-totals b{display:block;font-size:19px;letter-spacing:-.03em}
+.person-card{background:var(--page);border:1px solid var(--edge);border-radius:16px;padding:20px;min-width:0}
+.person-card h2{margin-bottom:18px;color:var(--accent)}
+.person-card:nth-child(even) h2{color:var(--good)}
+.share-rail{background:var(--edge);border-radius:10px;height:8px;margin:14px 0 20px;overflow:hidden}
+.share-rail i{display:block;height:100%;background:var(--accent);border-radius:10px}
+.person-card:nth-child(even) .share-rail i{background:var(--good)}
+.split-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0}
+.split-line:last-child{border-top:1px solid var(--edge);padding-top:12px;font-size:17px;font-weight:600}
+.panel .sectionhead select{width:auto;max-width:100%;font-weight:600;font-size:14px}
+.identity select{display:block;font-size:14px;margin-top:5px;padding:6px 10px}
+.identity select:focus{outline-color:var(--accent)}
+@media(max-width:710px){
+ .split-totals{grid-template-columns:1fr 1fr}
+ .couple-summary .couple-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .couple-summary .couple-grid>div{padding-left:9px}
+ .couple-summary .couple-grid strong{font-size:19px}
+ .person-card{padding:16px}
+}
+@media(min-width:1151px) and (max-height:840px){
+  header .wrap{padding-top:20px;padding-bottom:14px}
+  header .brand{margin-bottom:20px}
+  :root nav .tab{padding:9px 13px}
+}
+@media(max-width:780px){
+  .quick-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .quick-link{padding:13px 10px;gap:8px;font-size:13px}
+  .heat-cell{min-height:36px}
+  .finance-fields{grid-template-columns:1fr}
+}
+
+@media(max-width:400px){.brand{font-size:20px;gap:7px}.brand img{width:30px;height:30px;border-radius:9px}}
+/* END DASHBOARD */
+</style><body><div class="preview"><div class="wrap">Local preview · Sample data<button id="reset">Reset demo</button></div></div>
+<header><div class="wrap"><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+DQogIDx0aXRsZT5TaW1wbGlTYXZlPC90aXRsZT4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJpbmsiIHgyPSIuOCIgeTI9IjEiPg0KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iIzM3MmM2MSIvPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjAxYjM3Ii8+DQogICAgPC9saW5lYXJHcmFkaWVudD4NCiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImZvbGQiIHgyPSIuNCIgeTI9IjEiPg0KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iI2UxZGFmZiIvPg0KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYTk5NGZmIi8+DQogICAgPC9saW5lYXJHcmFkaWVudD4NCiAgPC9kZWZzPg0KICA8cGF0aCBmaWxsPSJ1cmwoI2luaykiIGQ9Ik0wIDBIMTAwVjEwMEgwWiIvPg0KICA8cGF0aCBmaWxsPSJ1cmwoI2ZvbGQpIiBkPSJNNTUgMjBINDRhMTkgMTkgMCAwIDAgMCAzOGgxMmE0IDQgMCAxIDEgMCA4SDI1YTE0IDE0IDAgMCAwIDE0IDE0aDE3YTE5IDE5IDAgMCAwIDAtMzhINDRhNCA0IDAgMSAxIDAtOGg1YTIxIDIxIDAgMCAxIDYtMTRaIi8+DQogIDxwYXRoIGZpbGw9IiM2YWYxY2EiIGQ9Ik01NSAzNGMwLTggNi0xNCAxNS0xNGg2YzAgOC02IDE0LTE1IDE0WiIvPg0KPC9zdmc+DQo=" alt=""><span>Simpli<span>Save</span></span></div><nav id="nav" aria-label="Main navigation"></nav><label class="identity">Sample profile<select id="profile" aria-label="Sample profile"></select></label></div></header><main class="wrap"><section class="heading"><h1 id="heading"></h1><input aria-label="Budget month" type="month" id="month"><button class="outline plaid-shortcut" id="plaid">Plaid setup</button><button class="primary" id="add">+ Add entry</button></section><div id="content"></div></main>
 <dialog id="editor"><form id="form"><div class="sectionhead"><h2 id="formTitle"></h2><button type="button" id="close" aria-label="Close">✕</button></div><div id="fields"></div><button class="primary">Save</button><button type="button" id="remove" class="danger">Delete transaction</button></form></dialog>
 <script>
 'use strict'
+// BEGIN LEDGER
+/* Shared by the household app and the offline preview. */
+const Ledger = (() => {
+  const money = n => (n / 100).toLocaleString('en-US',{style:'currency',currency:'USD'})
+  const date = d => new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})
+  const colors = ['#a998ff','#5cdabd','#ffad70','#f48bb6','#7dc4ff','#f5d377']
+  const paths = {
+    Overview:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    Transactions:'M3 7h17l-4-4M21 17H4l4 4',
+    Banks:'M2 9l10-6 10 6zM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20',
+    Payday:'M3 6l14-3v3M4 6h16v14H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2M21 11h-6v4h6z',
+    Calendar:'M3 5h18v16H3zM7 3v5m10-5v5M3 10h18M8 15h2m4 0h2',
+    Goals:'M20 10a9 9 0 1 1-6-6M16 12a4 4 0 1 1-4-4m0 4 9-9m-4 0v4h4',
+    Baby:'M12 20S2 14 2 8.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10 3.5C22 14 12 20 12 20Z',
+    Household:'M4 20v-2a5 5 0 0 1 10 0v2M9 10a3.5 3.5 0 1 1 0-7 3.5 3.5 0 1 1 0 7m6-7a3.5 3.5 0 0 1 0 7m1 3a5 5 0 0 1 5 5v2',
+    Insights:'M3 20h18M5 16v-5m7 5V4m7 12V8',
+    Wealth:'M3 17l6-7 5 4 7-10M14 4h7v7',
+    Alerts:'M5 10a7 7 0 0 1 14 0v4l2 3H3l2-3zM10 20q2 3 4 0',
+    Settings:'M4 7h5m5 0h6M4 17h9m5 0h2M9 4h5v6H9zM13 14h5v6h-5z',
+    cart:'M2 4h3l3 12h10l3-9H6m4 13h.1m7 0h.1',
+    house:'M2 11 12 3l10 8m-17-2v12h14V9m-9 12v-7h4v7',
+    bolt:'M14 2 4 14h7l-1 8 10-13h-7z',
+    food:'M5 3v7m3-7v18M2 3v6q3 3 6 0m10-6q-6 5-4 11h4m0-11v18',
+    down:'M18 6 6 18M6 7v11h11', up:'M6 18 18 6M7 6h11v11',
+    bag:'M5 8h14l2 13H3zM9 10V6a3 3 0 0 1 6 0v4'
+  }
+  function icon(name) {
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+    svg.setAttribute('viewBox','0 0 24 24')
+    svg.setAttribute('aria-hidden','true')
+    const path=document.createElementNS(svg.namespaceURI,'path')
+    path.setAttribute('d',paths[name])
+    svg.append(path)
+    return svg
+  }
+  function el(tag, text, cls) {
+    const n=document.createElement(tag)
+    if(text!=null)n.textContent=text
+    if(cls)n.className=cls
+    return n
+  }
+  function button(label,fn,cls='text-btn') {
+    const b=el('button',label,cls)
+    b.type='button'; b.onclick=fn
+    return b
+  }
+  function nav(root,page,go,count,alerts=0) {
+    root.replaceChildren()
+    for(const tab of ['Overview','Household','Transactions','Banks','Insights','Payday','Wealth','Goals','Calendar','Baby','Alerts','Settings']){
+      const b=button(tab,()=>go(tab),'tab')
+      b.prepend(icon(tab))
+      if(tab===page)b.setAttribute('aria-current','page')
+      if(tab==='Banks' && count)b.append(el('span',count,'badge'))
+      if(tab==='Alerts'&&alerts)b.append(el('span',alerts,'badge'))
+      root.append(b)
+    }
+    const current=root.querySelector('[aria-current]')
+    if(current && root.scrollWidth>root.clientWidth)root.scrollLeft=current.offsetLeft-20
+  }
+  function panel(title,action){
+    const box=el('section',null,'panel'),head=el('div',null,'sectionhead')
+    head.append(el('h2',title))
+    if(action)head.append(action)
+    box.append(head)
+    return box
+  }
+  function transaction(e,edit) {
+    const b=button('',()=>edit(e),'transaction')
+    const s=el('span'), tile=el('i'), income=e.kind==='income'
+    const code=income?'down':/grocer/i.test(e.category)?'cart':/housing|rent/i.test(e.category)?'house':
+      /utilit/i.test(e.category)?'bolt':/baby/i.test(e.category)?'Baby':/dining|food/i.test(e.category)?'food':'bag'
+    tile.className='tile '+code
+    tile.append(icon(code))
+    s.append(el('b',e.description),el('small',e.category+' · '+date(e.day)+(e.bank?' · Bank':'')))
+    b.append(tile,s,el('strong',(income?'+':'−')+money(e.cents),e.kind))
+    return b
+  }
+  function monthlyTrends({month,today,rows},jump){
+    const card=panel('Monthly trends')
+    card.classList.add('trends')
+    const controls=el('div',null,'trend-options')
+    const filter=el('select')
+    filter.setAttribute('aria-label','Spending category')
+    filter.add(new Option('All categories',''))
+    const [year,number]=month.split('-').map(Number)
+    const months=Array.from({length:13},(_,i)=>{
+      const d=new Date(month+'-01T12:00:00Z')
+      d.setUTCFullYear(year,number-1+i-12,1)
+      const key=d.toISOString().slice(0,7)
+      const label=d.toLocaleDateString('en-US',{month:'short',timeZone:'UTC'})
+      return {key,label,title:label+' '+d.getUTCFullYear(),entries:[]}
+    })
+    const lookup=new Map(months.map(m=>[m.key,m]))
+    for(const row of rows)lookup.get(row.month)?.entries.push(row)
+    const names=months.slice(1).flatMap(m=>m.entries.filter(e=>e.kind==='expense').map(e=>e.category))
+    for(const name of [...new Set(names)].sort())filter.add(new Option(name,name))
+    let length=6, selected=12
+    const range=el('div',null,'trend-range')
+    for(const n of [6,12]){
+      const b=button(n+'M',()=>{length=n;selected=Math.max(selected,13-length);draw()},'period')
+      b.setAttribute('aria-label',n+' months')
+      range.append(b)
+    }
+    controls.append(filter,range);card.querySelector('.sectionhead').append(controls)
+    const chart=el('div',null,'trend-chart'),detail=el('div',null,'trend-detail')
+    detail.setAttribute('aria-live','polite')
+    const key=el('div',null,'trend-key')
+    const scroll=el('div',null,'trend-scroll')
+    scroll.append(chart)
+    card.append(key,scroll,detail)
+    const totals=(m,partial=false)=>{
+      let income=0,expense=0
+      for(const row of m.entries){
+        const cents=partial?row.through_day:row.cents
+        if(row.kind==='income')income+=cents
+        else if(!filter.value||row.category===filter.value)expense+=cents
+      }
+      return {income,expense}
+    }
+    function describe(){
+      const m=months[selected],prev=months[selected-1],partial=m.key===today.slice(0,7)
+      const {income,expense}=totals(m)
+      const prior=totals(prev,partial).expense
+      const day=Number(today.slice(-2))
+      const label=m.title+(partial?' · through '+m.label+' '+day:'')
+      const summary=el('div')
+      summary.append(el('b',label),el('strong',money(expense)+' spent'))
+      if(!filter.value)summary.append(el('small',money(income)+' income · '+money(income-expense)+' net'))
+      let change='No entries this month'
+      if(m.entries.length){
+        const delta=expense-prior
+        const lastDay=new Date(prev.key+'-01T12:00:00Z')
+        lastDay.setUTCMonth(lastDay.getUTCMonth()+1,0)
+        const period=prev.label+(partial?' 1–'+Math.min(day,lastDay.getUTCDate()):'')
+        if(!prior)change='No spending recorded for '+period
+        else if(!delta)change='Unchanged vs '+period
+        else{
+          const percent=(100*Math.abs(delta)/prior).toLocaleString('en-US',{maximumFractionDigits:1})
+          change=money(Math.abs(delta))+(delta>0?' more':' less')+' ('+percent+'%) vs '+period
+        }
+      }
+      summary.append(el('small',change))
+      detail.replaceChildren(summary,button('View '+m.label+' transactions →',()=>jump(m.key,filter.value)))
+      Array.from(chart.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i+13-length===selected)))
+    }
+    function draw(){
+      Array.from(range.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(length===[6,12][i])))
+      const visible=months.slice(-length)
+      const max=Math.max(1,...visible.map(m=>{
+        const t=totals(m)
+        return Math.max(filter.value?0:t.income,t.expense)
+      }))
+      key.replaceChildren(el('span',filter.value||'Expenses','expense-key'))
+      if(!filter.value)key.append(el('span','Income','income-key'))
+      if(month>=today.slice(0,7))key.append(el('small','Through '+date(today)))
+      chart.replaceChildren()
+      chart.style.setProperty('--months',length)
+      visible.forEach((m,i)=>{
+        const {income,expense}=totals(m)
+        const group=button('',()=>{selected=13-length+i;describe()},'trend-month')
+        const plot=el('span',null,'trend-plot')
+        const bar=(v,cls)=>{
+          const node=el('i',null,cls)
+          node.style.height=(100*v/max)+'%'
+          if(v)node.style.minHeight='3px'
+          plot.append(node)
+        }
+        bar(expense,'expense-bar')
+        if(!filter.value)bar(income,'income-bar')
+        group.title=m.title+' · '+money(expense)+' spent'+(filter.value?'':' · '+money(income)+' income')
+        group.setAttribute('aria-label',group.title)
+        group.append(plot,el('span',m.label))
+        chart.append(group)
+      })
+      describe()
+      queueMicrotask(()=>{
+        const active=chart.querySelector('[aria-pressed=true]')
+        if(active)scroll.scrollLeft=active.offsetLeft-chart.offsetLeft-(scroll.clientWidth-active.offsetWidth)/2
+      })
+    }
+    filter.onchange=draw
+    draw()
+    return card
+  }
+  function render(root,data,page,{go,edit,budget,banks,jump,category=''}){
+    const {entries,limits,trends}=data
+    root.replaceChildren()
+    const total=k=>entries.reduce((s,e)=>s+(e.kind===k?e.cents:0),0)
+    const spent=total('expense'), planned=limits.reduce((s,l)=>s+l.cents,0)
+    const count=banks?.count ?? banks?.feed.length ?? 0
+    if(page==='Transactions'){
+      const list=panel('Monthly transactions',button('Bank feed'+(count?' ('+count+')':''),()=>go('Banks')))
+      const search=el('input'), filter=el('select'), controls=el('div',null,'filters'),results=el('div')
+      search.type='search';search.placeholder='Search merchant or category';search.setAttribute('aria-label','Search transactions')
+      filter.setAttribute('aria-label','Transaction type')
+      for (const [key,name] of [['','All types'],['expense','Expenses'],['income','Income'],['bank','Bank imports']])filter.add(new Option(name,key))
+      const restriction=button('Category: '+category+' ×',()=>{category='';restriction.remove();update()})
+      if(category)list.append(restriction)
+      function update(){
+        const rows=entries.filter(e=>(!category||(e.kind==='expense'&&e.category===category))&&(!filter.value||filter.value===e.kind||(filter.value==='bank'&&e.bank)) &&
+          (e.description+' '+e.category).toLowerCase().includes(search.value.toLowerCase().trim()))
+        results.replaceChildren(...rows.map(e=>transaction(e,edit)))
+        if(!rows.length) results.append(el('p',entries.length?'No matching transactions.':'No entries this month. Add one or review your bank feed.'))
+      }
+      search.oninput=filter.onchange=update
+      controls.append(search,filter);list.append(controls,results);root.append(list);update()
+      return
+    }
+    const grid=el('div',null,'dashboard')
+    const hero=el('section',null,'hero')
+    hero.append(el('div',limits.length?'Budget remaining':'Monthly cash flow'),
+      el('strong',money((limits.length?planned:total('income'))-spent)),
+      limits.length?el('div',money(planned)+' planned this month'):button('Set your first budget →',budget))
+    const stats=el('div',null,'stats')
+    for(const [key,label] of [['income','Income'],['expense','Expenses']]){
+      const stat=el('div'),arrow=el('i')
+      arrow.append(icon(key==='income'?'down':'up'))
+      stat.append(arrow,el('span',label),el('b',money(total(key))));stats.append(stat)
+    }
+    hero.append(stats)
+    const cats=new Map(limits.map(l=>[l.category,{name:l.category,limit:l.cents,carry:l.carry,amount:0}]))
+    for(const e of entries)if(e.kind==='expense'){
+      if(!cats.has(e.category))cats.set(e.category,{name:e.category,amount:0})
+      cats.get(e.category).amount+=e.cents
+    }
+    const all=[...cats.values()].sort((a,b)=>b.amount-a.amount)
+    const chart=panel('Spending breakdown'), pie=el('div',null,'pie'), ring=el('div',null,'ring'),legend=el('div',null,'legend')
+    const slices=all.filter(c=>c.amount)
+    if(slices.length>5)slices.push({name:'Other categories',amount:slices.splice(4).reduce((s,c)=>s+c.amount,0)})
+    let cursor=0
+    const stops=slices.map(({name,amount},i)=>{
+      const start=cursor;cursor+=amount/spent*100
+      const line=el('div'),dot=el('i')
+      dot.style.background=colors[i]
+      line.append(dot,el('span',name),el('b',Math.round(amount/spent*100)+'%'));legend.append(line)
+      return colors[i]+' '+start+'% '+(cursor-Math.min(.55,(cursor-start)/6))+'%, transparent '+(cursor-Math.min(.55,(cursor-start)/6))+'% '+cursor+'%'
+    })
+    if(spent)ring.style.background='conic-gradient('+stops.join(',')+')'
+    else legend.append(el('p','Your spending by category will appear here.'))
+    const center=el('div')
+    center.append(el('small','Total spent'),el('b',money(spent)))
+    ring.append(center);pie.append(ring,legend);chart.append(pie)
+    const recent=panel('Recent transactions',button('View all →',()=>go('Transactions')))
+    for(const e of entries.slice(0,5))recent.append(transaction(e,edit))
+    if(!entries.length)recent.append(el('p','No entries this month. Add one or review your bank feed.'))
+    const cta=button(count?'Review '+count+' bank transaction'+(count===1?'':'s'):banks?.items.length?'Open bank feed':'Connect a bank',()=>go('Banks'),'bank-cta')
+    cta.prepend(icon('Banks'));cta.append(el('b','→'));recent.append(cta)
+    const budgets=panel('Category budgets',button('+ Set budget',budget))
+    if(!all.length)budgets.append(el('p','Set a monthly limit to track how much you have left.'))
+    all.forEach(({name,limit,amount,carry},i)=>{
+      const row=el('div',null,'category'),label=el('div'),track=el('div',null,'track'),fill=el('i')
+      label.append(el('b',name),el('span',money(amount)+' / '+(limit===undefined?'Unbudgeted':money(limit))))
+      fill.style.background=colors[i%colors.length]
+      fill.style.width=(limit?Math.min(100,100*amount/limit):0)+'%'
+      track.append(fill);row.append(label,track)
+      if(carry)row.append(el('small',money(carry)+' rolled over'))
+      if(amount>limit)row.append(el('small',money(amount-limit)+' over budget','over'))
+      budgets.append(row)
+    })
+    const links=el('div',null,'quick-links')
+    for(const [tab,label] of [['Insights','Spending insights'],['Payday','Try a purchase'],['Wealth','Net worth'],['Alerts','Alerts']]){
+      const link=button(label,()=>go(tab),'quick-link')
+      link.prepend(icon(tab));links.append(link)
+    }
+    grid.append(hero,chart,Household.summary(data,go),links,monthlyTrends(trends,jump),recent,budgets);root.append(grid)
+  }
+  return {nav,render,el,button,panel,money,date}
+})()
+const BankView = (() => {
+  const {el,button,panel,money}=Ledger
+  const storageKey='ledger-link'
+  const callback=()=>new URLSearchParams(location.search).has('oauth_state_id')
+  let loading
+  function loadLink(){
+    if(!loading)loading=new Promise((resolve,reject)=>{
+      const script=el('script')
+      script.src='https://cdn.plaid.com/link/v2/stable/link-initialize.js'
+      script.onload=resolve
+      script.onerror=()=>{loading=null;reject(new Error('Could not load Plaid Link. Check your connection.'))}
+      document.head.append(script)
+    })
+    return loading
+  }
+  async function launch(api,item,returning){
+    const redirect=returning?location.href:undefined
+    if(returning)history.replaceState(null,'','/')
+    const session=returning?JSON.parse(sessionStorage.getItem(storageKey)||'null'):
+      {...await api('banks/link'+(item?'?item='+item:''),'POST'),item}
+    if(!session?.link_token)throw new Error('Link session expired. Connect again from this browser.')
+    sessionStorage.setItem(storageKey,JSON.stringify(session))
+    await loadLink()
+    return new Promise((resolve,reject)=>{
+      function done(){
+        sessionStorage.removeItem(storageKey)
+        link.destroy()
+      }
+      const link=window.Plaid.create({
+        token:session.link_token,receivedRedirectUri:redirect,
+        onExit(error){
+          done()
+          if(error)reject(new Error('Bank connection interrupted. Try again.'))
+          else resolve()
+        },
+        async onSuccess(public_token,metadata){
+          try{
+            const id=session.item || (await api('banks/exchange','POST',{
+              public_token,label:(metadata.institution?.name||'Linked bank').slice(0,100)
+            })).id
+            await api('banks/'+id+'/sync','POST')
+            resolve()
+          }catch(error){reject(error)}
+          finally{done()}
+        }
+      })
+      link.open()
+    })
+  }
+  function show(root,banks,categories,api,refresh,jump){
+    root.replaceChildren()
+    const notice=el('p',null,'notice')
+    notice.setAttribute('role','status');notice.hidden=true
+    let busy=false
+    async function run(fn){
+      if(busy)return
+      busy=true
+      notice.hidden=false;notice.textContent='Working…'
+      const enabled=root.querySelectorAll('button:enabled,input:enabled,select:enabled')
+      enabled.forEach(n=>n.disabled=true)
+      try{await fn();refresh()}
+      catch(e){
+        busy=false
+        notice.textContent=e.message||'Request failed. Try again.'
+        enabled.forEach(n=>n.disabled=false)
+        notice.scrollIntoView({block:'nearest'})
+      }
+    }
+    const connect=button('Connect with Plaid',()=>run(()=>launch(api,null,false)),'primary')
+    const ready=banks.configured&&!banks.demo
+    const setup=button('Set up Plaid',()=>toggleSetup(),'primary')
+    const summary=panel('Bank connections',ready?connect:setup)
+    root.append(notice,summary)
+    summary.append(el('p',banks.demo?'This preview uses sample data. To link a real account, open the self-hosted app and choose Banks → Connect with Plaid.':
+      'Only you see this feed. Adding transactions shares them with your household and changes your budget and cash balance.'))
+    const guide=el('div',null,'plaid-guide')
+    function toggleSetup(){
+      guide.hidden=!guide.hidden
+      setup.setAttribute('aria-expanded',String(!guide.hidden))
+      setup.textContent=guide.hidden?'Set up Plaid':'Hide setup'
+    }
+    if(!ready){
+      guide.id='plaid-guide';guide.hidden=true
+      setup.setAttribute('aria-controls',guide.id)
+      setup.setAttribute('aria-expanded','false')
+      if(!banks.demo)summary.append(el('small','Plaid is not configured on this server yet.'))
+      const docs=el('a','Plaid Dashboard ↗','text-btn')
+      docs.href='https://dashboard.plaid.com/developers/keys';docs.target='_blank';docs.rel='noopener noreferrer'
+      guide.append(el('b','Connect a US bank'),el('p','1. Use the Docker installation in the project README. Get Plaid Transactions access for your bank. Sandbox only offers test accounts.'),docs,
+        el('p','2. On the server, set PLAID_ENV, PLAID_CLIENT_ID and PLAID_SECRET in .env. Generate PLAID_TOKEN_KEY once using the README instructions. Keep these values private.'),
+        el('p','3. For bank sign-in redirects, register the app’s HTTPS root URL with Plaid and set PLAID_REDIRECT_URI to the same URL.'),
+        el('p','4. Run docker compose up -d --build on the server. Open Banks in the hosted app and select Connect with Plaid. Use production for real accounts.'))
+      if(!banks.demo)guide.append(button('Check server again',refresh,'outline'))
+      summary.append(guide)
+    }else{
+      summary.append(el('small',banks.environment==='sandbox'?'Sandbox · Test accounts only':'Production · US banks · Posted USD transactions'))
+    }
+    for(const item of banks.items){
+      const card=el('div',null,'agenda-row'),text=el('div')
+      const status={waiting:'Waiting for bank history',reconnect:'Sign in again to resume syncing',error:'Sync failed · Check Plaid settings or try again',ready:'Connected'}
+      text.append(el('b',item.label),el('small',(status[item.status]||'')+(item.synced?' · Last sync '+new Date(item.synced.replace(' ','T')+'Z').toLocaleString():'')))
+      card.append(text)
+      if(!banks.demo && banks.configured){
+        const path='banks/'+item.id
+        card.append(button('Sync now',()=>run(()=>api(path+'/sync','POST')),'outline'),
+          button('Reconnect',()=>run(()=>launch(api,item.id,false)),'outline'),
+          button('Disconnect',()=>{
+            if(confirm('Disconnect '+item.label+' and remove its private feed? Shared entries will stay in your ledger.'))run(()=>api(path,'DELETE'))
+          },'danger'))
+      }
+      summary.append(card)
+      for(const account of item.balances||[]){
+        const balance=el('div',null,'agenda-row'),label=el('div')
+        const isDebt=['credit','loan'].includes(account.kind)
+        label.append(el('b',account.label),el('small',account.kind+' · '+(banks.demo?'Sample balance':'Cached balance checked '+account.checked+' UTC')))
+        balance.append(label,el('strong',account.cents==null?'Unavailable':isDebt&&account.cents<0?money(-account.cents)+' credit':money(account.cents)+(isDebt?' owed':'')))
+        summary.append(balance)
+      }
+    }
+    if(callback()&&!banks.demo)queueMicrotask(()=>run(()=>launch(api,null,true)))
+    if(!banks.items.length)return
+    const count=banks.count ?? banks.feed.length
+    const queue=panel('To review · '+count,button('Refresh',refresh))
+    root.append(queue)
+    if(!banks.feed.length){
+      queue.append(el('p','Nothing to review. New posted transactions appear after sync.'))
+      return
+    }
+    queue.append(el('p','Skip transfers, card payments and expenses already recorded. Reconcile Payday cash after importing past transactions.'))
+    const controls=el('div',null,'planner-toolbar bank-actions'), decisions=new Map()
+    function submit(rows){
+      if(banks.environment==='sandbox' && rows.some(r=>r.action==='add') &&
+        !confirm('Add test data to your shared ledger? These sample entries affect household totals.'))return
+      return run(()=>api('banks/review','POST',rows))
+    }
+    const commit=action=>submit([...decisions.values()].map(fn=>fn(action)))
+    const add=button('Add selected',()=>commit('add'),'primary'),skip=button('Skip selected',()=>commit('skip'),'outline')
+    function update(){
+      add.disabled=skip.disabled=!decisions.size
+      add.textContent='Add selected ('+decisions.size+')'
+    }
+    update()
+    controls.append(skip,add);queue.append(controls)
+    const list=el('datalist');list.id='bank-categories'
+    categories.forEach(c=>list.append(new Option(c,c)));queue.append(list)
+    const rows=banks.feed.slice(0,100)
+    if(count>100)queue.append(el('small','Showing the 100 most recent. Review these to see more.'))
+    for(const tx of rows){
+      const row=el('div',null,'bank-row'),text=el('div'),check=el('input'),cat=el('input')
+      const base={id:tx.id,revision:tx.revision}
+      text.append(el('b',tx.description),el('small',tx.day+' · '+banks.items.find(i=>i.id===tx.item)?.label+' · '+tx.account))
+      if(tx.learned)text.append(el('small','Suggested from a previous entry','income'))
+      if(tx.possible_match)text.append(el('small','Possible duplicate · Same amount within 3 days','over'))
+      const amount=el('b',(tx.kind==='income'?'+':'−')+money(tx.cents),tx.kind)
+      if(tx.state==='new'){
+        check.type='checkbox';check.setAttribute('aria-label','Select '+tx.description)
+        cat.value=tx.category;cat.maxLength=100;cat.setAttribute('aria-label','Category for '+tx.description);cat.setAttribute('list',list.id)
+        const decision=action=>({...base,action,category:cat.value.trim()||tx.category})
+        check.onchange=()=>{if(check.checked)decisions.set(tx.id,decision);else decisions.delete(tx.id);update()}
+        const send=action=>submit([decision(action)])
+        row.append(check,text,amount,cat,button('Add',()=>send('add'),'outline'),button('Skip',()=>send('skip')))
+      }else{
+        text.append(el('small',(tx.state==='removed'?'Removed by bank':'Changed by bank')+' · Check your ledger before dismissing.','over'))
+        row.classList.add('correction')
+        row.append(text,amount)
+        if(tx.entry_day)row.append(button('View '+tx.previous+' ('+money(tx.previous_cents)+')',()=>jump(tx.entry_day.slice(0,7))))
+        row.append(button('Dismiss',()=>run(()=>api('banks/review','POST',[{...base,action:'skip'}])),'outline'))
+      }
+      queue.append(row)
+    }
+  }
+  return {show,callback}
+})()
+/* Shared ledger attribution is independent of the authenticated editor. */
+const Household=(()=>{
+  const {el,button,money,panel}=Ledger
+
+  function owner(d,entry){
+    const chosen=d.planning.settings.assigned[entry.id]
+    if(chosen&&d.members.some(m=>m.login===chosen))return chosen
+    if(entry.kind==='expense')return 'shared'
+    return d.members.some(m=>m.login===entry.created_by)?entry.created_by:d.actor
+  }
+
+  function split(d,month,today){
+    const people=d.members.map(m=>({...m,income:0,personal:0,share:0}))
+    const byLogin=new Map(people.map(p=>[p.login,p]))
+    const entries=d.entries.filter(e=>e.day.startsWith(month)&&e.day<=today)
+    let shared=0,income=0,personal=0
+    for(const e of entries){
+      const person=byLogin.get(owner(d,e))
+      if(e.kind==='income'){
+        person.income+=e.cents
+        income+=e.cents
+      }else if(person){
+        person.personal+=e.cents
+        personal+=e.cents
+      }else shared+=e.cents
+    }
+    const mode=d.planning.settings.split_modes?.[month]||'income'
+    const proportional=mode==='income'&&income>0
+    const divisor=BigInt(proportional?income:people.length)
+    // Work in integer cents and assign leftover pennies by largest remainder.
+    const fractions=people.map(person=>{
+      const weight=proportional?person.income:1
+      const product=BigInt(shared)*BigInt(weight)
+      person.fraction=weight/Number(divisor)
+      person.share=Number(product/divisor)
+      return {person,remainder:product%divisor}
+    })
+    const pennies=shared-people.reduce((sum,p)=>sum+p.share,0)
+    fractions.sort((a,b)=>Number(b.remainder-a.remainder)||a.person.login.localeCompare(b.person.login))
+    for(const item of fractions.slice(0,pennies))item.person.share++
+    for(const p of people)p.remaining=p.income-p.personal-p.share
+    return {people,entries,shared,personal,income,mode,remaining:income-shared-personal}
+  }
+
+  function memberName(d,m){
+    return m.name+(m.login===d.actor?' (you)':'')
+  }
+  function ratio(n){return (n*100).toLocaleString('en-US',{maximumFractionDigits:1})+'%'}
+  function summary(d,go){
+    const result=split(d,d.trends.month,d.trends.today)
+    const box=panel('Household income',button(result.people.length===1?'Add partner →':'View split →',()=>go('Household')))
+    box.classList.add('couple-summary')
+    const cols=el('div',null,'couple-grid')
+    for(const p of result.people){
+      const block=el('div')
+      block.append(el('small',memberName(d,p)),el('strong',money(p.income)),el('small',money(p.share)+' toward shared expenses'))
+      cols.append(block)
+    }
+    box.append(cols)
+    return box
+  }
+  function row(label,value){
+    const wrap=el('div',null,'split-line')
+    wrap.append(el('span',label),el('b',value))
+    return wrap
+  }
+  function choice(options,current,label,onChange){
+    const select=el('select')
+    select.setAttribute('aria-label',label)
+    for(const [value,name] of options)select.add(new Option(name,value))
+    select.value=current
+    select.onchange=()=>onChange(select.value)
+    return select
+  }
+  function show(root,d,month,today,save,send,go){
+    const result=split(d,month,today)
+    const {people,entries,mode,income,shared,personal,remaining}=result
+    const settings=d.planning.settings
+    const members=people.map(m=>[m.login,memberName(d,m)])
+    const modeControl=choice([['income','Split by income'],['equal','Split equally']],mode,
+      'How to divide shared expenses',value=>save({split_modes:{...settings.split_modes,[month]:value}}))
+    const overview=panel('Monthly contributions',modeControl)
+    overview.append(el('small','Recorded income and expenses for '+month+(month===today.slice(0,7)?' through '+today:'')+'. Future entries are excluded.'))
+    const totals=el('div',null,'split-totals')
+    for(const [label,value] of [['Combined income',income],['Shared expenses',shared],['Personal expenses',personal],['Household remainder',remaining]]){
+      const cell=el('div')
+      cell.append(el('small',label),el('b',money(value),value<0?'over':''))
+      totals.append(cell)
+    }
+    overview.append(totals)
+    if(mode==='income'&&!income)overview.append(el('p','With no income recorded, shared expenses are divided equally until a paycheck is added.'))
+    if(mode==='income'&&income&&people.some(p=>!p.income))
+      overview.append(el('p','Only members with recorded income contribute to this split. Add missing paychecks or choose an equal split.'))
+    const cards=el('div',null,'couple-grid')
+    for(const p of people){
+      const card=el('section',null,'person-card')
+      card.append(el('h2',memberName(d,p)),el('small','Income this month'),el('strong',money(p.income)))
+      const rail=el('div',null,'share-rail'),fill=el('i')
+      fill.style.width=100*p.fraction+'%';rail.append(fill)
+      const net=row(p.remaining<0?'Shortfall':'Remaining',money(p.remaining))
+      net.classList.add(p.remaining<0?'over':'income')
+      card.append(rail,row('Contribution · '+ratio(p.fraction),money(p.share)),row('Personal expenses',money(p.personal)),net)
+      cards.append(card)
+    }
+    overview.append(cards,el('p','Each share comes out of that person’s income. Personal expenses stay with their owner. This breakdown does not transfer money or create extra expenses.'))
+    root.append(overview)
+    const access=panel('Household members')
+    if(people.length===1)root.prepend(access)
+    else root.append(access)
+    access.append(el('p',d.banks.demo?
+      'Preview only. Switch sample profiles to try the same budget as another member. Use the hosted app to grant real access.':
+      'Each person signs into Tailscale on their own device. Add your partner’s exact Tailscale login, then give them this app’s HTTPS address. Both members can edit the budget and manage members. Each bank feed stays private.'))
+    for(const p of people){
+      const item=el('div',null,'member')
+      item.append(el('b',memberName(d,p)),el('small',p.login));access.append(item)
+    }
+    if(!d.banks.demo){
+      const url=el('input');url.readOnly=true;url.value=location.origin+'/'
+      url.setAttribute('aria-label','Household app link')
+      url.onclick=()=>url.select()
+      access.append(el('small','Household app link'),url)
+    }
+    const form=el('form',null,'finance-fields')
+    const label=el('label','Display name'),name=el('input')
+    name.required=true;name.maxLength=100;name.placeholder='Partner’s name'
+    label.append(name);form.append(label)
+    const login=el('input')
+    if(!d.banks.demo){
+      const id=el('label','Tailscale login')
+      login.required=true;login.maxLength=100;login.placeholder='partner@example.com'
+      login.autocapitalize='none';login.spellcheck=false
+      id.append(login);form.append(id)
+    }
+    const add=el('button',d.banks.demo?'Add sample profile':'Add household member','primary')
+    add.type='submit'
+    const note=el('p');note.setAttribute('role','status')
+    form.append(add)
+    form.onsubmit=async e=>{
+      e.preventDefault()
+      const id=d.banks.demo?'sample-'+crypto.randomUUID().slice(0,8)+'@example.com':login.value.trim().toLowerCase()
+      if(!name.value.trim()||!id){note.textContent='Fill out all fields.';return}
+      if(people.some(p=>p.login===id)){note.textContent='This login is already in your household. Rename it in Settings.';return}
+      if(!d.banks.demo&&!confirm('Give '+id+' access to view and edit the shared household budget?'))return
+      await send('members','POST',{login:id,name:name.value.trim()})
+    }
+    access.append(form,note)
+    const allocation=panel('Income & expense assignments',button('View ledger →',()=>go('Transactions')))
+    allocation.append(el('p','Income starts with the person who recorded it. Expenses default to Shared. Assignments leave the original author in the activity log.'))
+    const schedules=d.schedules.filter(s=>s.kind==='payday')
+    if(schedules.length){
+      allocation.append(el('b','Future paycheck owners'))
+      for(const s of schedules){
+        const current=settings.payday_owners?.[s.id]||s.created_by
+        const line=el('div',null,'agenda-row')
+        line.append(el('b',s.title),choice(members,members.some(([id])=>id===current)?current:d.actor,
+          'Paycheck owner for '+s.title,id=>save({payday_owners:{...settings.payday_owners,[s.id]:id}})))
+        allocation.append(line)
+      }
+      allocation.append(el('p','Applies when either of you records a scheduled paycheck. Already recorded income is listed below.'))
+    }
+    for(const kind of ['income','expense']){
+      const list=entries.filter(e=>e.kind===kind)
+      const details=el('details')
+      details.open=kind==='income'
+      details.append(el('summary',(kind==='income'?'Income':'Expenses')+' ('+list.length+')'))
+      if(!list.length)details.append(el('p','No recorded '+kind+' entries this month.'))
+      for(const e of list){
+        const line=el('div',null,'agenda-row'),desc=el('div')
+        desc.append(el('b',e.description),el('small',e.day+' · '+money(e.cents)))
+        const options=kind==='income'?members:[['shared','Shared'],...members]
+        line.append(desc,choice(options,owner(d,e),'Assign '+e.description,id=>save({assigned:{...settings.assigned,[e.id]:id}})))
+        details.append(line)
+      }
+      allocation.append(details)
+    }
+    root.append(allocation)
+  }
+  return {split,owner,summary,show}
+})()
+/* Household calculations shared by the hosted app and the sample ledger. */
+const Finance=(()=>{
+  const {el,button,panel,money}=Ledger
+  const ms=86400000
+  const stamp=d=>Date.parse(d+'T00:00:00Z')
+  const plus=(d,n)=>new Date(stamp(d)+n*ms).toISOString().slice(0,10)
+  const norm=s=>s.toLowerCase().trim().replace(/\s+/g,' ')
+  const sum=(items,field='cents')=>items.reduce((s,e)=>s+e[field],0)
+  const cents=n=>Math.round(Number(n)*100)
+  const pct=n=>Math.round(n*100)+'%'
+  function budgets(limits,history,settings,month){
+    const result=new Map(limits.map(l=>[l.category,{...l}]))
+    for(const [category,start] of Object.entries(settings.rollover)){
+      if(start>=month)continue
+      let carry=0
+      for(const h of history){
+        if(h.month>=start&&h.month<month&&h.category===category)
+          carry=Math.max(0,carry+h.budget-h.spent)
+      }
+      if(!carry)continue
+      const row=result.get(category)||{month,category,cents:0}
+      row.carry=carry;row.cents+=carry
+      result.set(category,row)
+    }
+    return [...result.values()]
+  }
+  function recurring(recent,today,ignored){
+    const merchants=new Map()
+    for(const row of recent){
+      const key=norm(row.description)
+      if(row.kind!=='expense'||ignored.includes(key))continue
+      if(!merchants.has(key))merchants.set(key,[])
+      merchants.get(key).push(row)
+    }
+    const found=[]
+    for(const [key,items] of merchants){
+      if(items.length<3)continue
+      const [a,b,c]=items.sort((x,y)=>y.day.localeCompare(x.day))
+      const period=[7,14,30,91].find(n=>[stamp(a.day)-stamp(b.day),stamp(b.day)-stamp(c.day)]
+        .every(gap=>Math.abs(gap/ms-n)<=(n<30?2:n===30?4:8)))
+      if(!period||today>plus(a.day,period+10))continue
+      let next=plus(a.day,period)
+      if(period>=30){
+        const d=new Date(stamp(a.day))
+        const day=Math.max(...[a,b,c].map(e=>Number(e.day.slice(-2))))
+        d.setUTCMonth(d.getUTCMonth()+(period===30?2:4),0)
+        d.setUTCDate(Math.min(day,d.getUTCDate()))
+        next=d.toISOString().slice(0,10)
+      }
+      found.push({key,title:a.description,cents:a.cents,previous:b.cents,next,
+        frequency:({7:'Weekly',14:'Biweekly',30:'Monthly',91:'Quarterly'})[period]})
+    }
+    return found.sort((a,b)=>a.next.localeCompare(b.next))
+  }
+  function payoff(positions,extra,mode){
+    const debts=positions.filter(p=>p.kind==='Debt'&&p.cents>0).map(p=>({...p}))
+    const budget=sum(debts,'minimum')+extra
+    let interest=0
+    const order=[]
+    for(let month=1;month<=600;month++){
+      let left=budget
+      const open=debts.filter(p=>p.cents)
+      for(const d of open){
+        const charge=Math.round(d.cents*d.apr/120000)
+        interest+=charge;d.cents+=charge
+        const payment=Math.min(d.cents,d.minimum)
+        d.cents-=payment;left-=payment
+      }
+      open.sort((a,b)=>mode==='Snowball'?a.cents-b.cents:b.apr-a.apr||a.cents-b.cents)
+      for(const d of open){
+        const payment=Math.min(d.cents,left)
+        d.cents-=payment;left-=payment
+        if(!d.cents)order.push({name:d.name,month})
+      }
+      if(!sum(debts))return {months:month,interest,order,budget}
+      if(!Number.isSafeInteger(interest))break
+    }
+    return null
+  }
+  function forecast(d,today){
+    const events=HouseholdPlanner.events(d,today,plus(today,366)).filter(e=>!e.done)
+    const payday=events.find(e=>e.kind==='payday')
+    const end=payday?.day||plus(today,13)
+    const days=1+(stamp(end)-stamp(today))/ms
+    const linked=new Set([...d.payments,...d.settlements].map(p=>p.entry_id))
+    const variable=d.planning.recent.filter(e=>e.kind==='expense'&&e.day>=plus(today,-30)&&e.day<today&&!linked.has(e.id))
+    const daily=Math.round(sum(variable)/30)
+    const scheduled=FamilyBudget.dueThrough(d,end)+sum(d.future_expenses.filter(e=>e.day<=end))
+    const income=sum(events.filter(e=>e.kind==='payday'&&e.day===end))
+    return {end,days,daily,scheduled,income,overdue:FamilyBudget.dueThrough(d,plus(today,-1)),
+      reserved:sum(d.goals,'reserved'),events:events.filter(e=>e.kind!=='payday'&&e.day<=plus(today,7))}
+  }
+  function prepare(d,month,today){
+    const {settings,recent,history,current_limits}=d.planning
+    const rules=new Map()
+    for(const e of recent){
+      const key=e.kind+'|'+norm(e.description)
+      if(!rules.has(key))rules.set(key,e.category)
+    }
+    const feed=d.banks.feed.map(t=>{
+      const suggestion=rules.get(t.kind+'|'+norm(t.description))
+      return suggestion&&t.state==='new'?{...t,category:suggestion,learned:true}:t
+    })
+    const subs=recurring(recent,today,settings.ignored)
+    const outlook=forecast(d,today)
+    const alerts=[]
+    const add=(title,note,page)=>alerts.push({title,note,page})
+    const current=today.slice(0,7)
+    for(const l of budgets(current_limits,history,settings,current)){
+      const spent=sum(recent.filter(e=>e.kind==='expense'&&e.day.startsWith(current)&&e.category===l.category))
+      if(spent>0&&spent>=l.cents*.9)add(l.category,spent>l.cents?money(spent-l.cents)+' over budget':money(l.cents-spent)+' left this month','Overview')
+    }
+    if(outlook.overdue)add('Past due',money(outlook.overdue)+' in unpaid scheduled expenses','Calendar')
+    for(const event of outlook.events)add(event.title,money(event.cents)+' due '+event.day,'Calendar')
+    for(const sub of subs)if(sub.cents>sub.previous)add(sub.title,'Recurring charge rose by '+money(sub.cents-sub.previous),'Insights')
+    if(d.banks.items.some(i=>i.status==='reconnect'||i.status==='error'))add('Bank sync needs attention','Review your connections','Banks')
+    return {...d,limits:budgets(d.limits,history,settings,month),banks:{...d.banks,feed},subs,outlook,alerts,rules}
+  }
+  function line(root,title,value,note){
+    const row=el('div',null,'agenda-row'),text=el('div')
+    text.append(el('b',title))
+    if(note)text.append(el('small',note))
+    row.append(text)
+    if(typeof value==='string')row.append(el('strong',value))
+    else row.append(value)
+    root.append(row)
+    return row
+  }
+  function field(form,label,name,value='',type='number',min='0'){
+    const wrap=el('label',label),input=el('input')
+    input.type=type;input.name=name;input.required=true;input.value=value
+    if(type==='number'){input.step='.01';input.min=min;input.max='999999999.99'}
+    if(type==='text')input.maxLength=100
+    wrap.append(input);form.append(wrap)
+    return input
+  }
+  function select(label,choices,value){
+    const input=el('select')
+    input.setAttribute('aria-label',label)
+    for(const [k,v] of choices)input.add(new Option(v,k))
+    input.value=value
+    return input
+  }
+  // Only a count is shown outside the application. Never persist financial details here.
+  const reminders='ledger-daily-alerts'
+  async function notify(d,today){
+    if(d.banks.demo||!d.alerts.length||!('Notification' in window)||Notification.permission!=='granted')return
+    try{
+      if(localStorage.getItem(reminders)!=='yes'||localStorage.getItem(reminders+'-last')===today)return
+      const registration=await navigator.serviceWorker.ready
+      await registration.showNotification('SimpliSave',{
+        body:'You have '+d.alerts.length+' alerts to review.',tag:'household-alerts',icon:'/icon-192.png'
+      })
+      localStorage.setItem(reminders+'-last',today)
+    }catch{ /* In-app alerts remain available without device permission. */ }
+  }
+  function show(root,d,page,month,today,send,go){
+    root.replaceChildren()
+    const {settings:s,revision,history}=d.planning
+    const error=el('div',null,'notice')
+    error.hidden=true;error.setAttribute('role','alert');root.append(error)
+    let saving=false
+    async function post(path,method,body){
+      if(saving)return
+      saving=true
+      try{await send(path,method,body)}
+      catch(e){
+        error.hidden=false;error.textContent=e.message+' Refresh to reload the latest values.'
+        error.append(button('Refresh',()=>location.reload()))
+        error.scrollIntoView({block:'nearest'})
+      }finally{saving=false}
+    }
+    const save=change=>post('planning','PUT',{revision,settings:{...s,...change}})
+    function card(title,action){
+      const p=panel(title,action);root.append(p);return p
+    }
+    function submit(form,label,fn){
+      const b=el('button',label,'primary');b.type='submit';form.append(b)
+      form.onsubmit=e=>{e.preventDefault();fn(Object.fromEntries(new FormData(form)))}
+    }
+    if(page==='Household')Household.show(root,d,month,today,save,post,go)
+    if(page==='Payday'){
+      const p=card('Payday forecast')
+      const o=d.outlook
+      if(!d.cash){p.append(el('p','Set household cash above to try a purchase.'));return}
+      const form=el('div',null,'finance-fields')
+      const daily=field(form,'Daily spending estimate ($)','daily',(o.daily/100).toFixed(2))
+      const purchase=field(form,'What if I spend ($)','purchase','0')
+      const result=el('div')
+      result.setAttribute('aria-live','polite')
+      function calculate(){
+        result.replaceChildren()
+        if(!daily.checkValidity()||!purchase.checkValidity()){result.textContent='Enter positive dollar amounts or zero.';return}
+        const spending=cents(daily.value)*o.days, cost=cents(purchase.value)
+        const before=d.cash.balance-o.scheduled-spending-cost
+        const free=before-o.reserved-Math.max(0,d.cash.buffer-spending)
+        line(result,'Bills and future expenses',money(o.scheduled))
+        line(result,'Estimated everyday spending',money(spending),o.days+' days through '+o.end)
+        line(result,'Cash before expected pay',money(before),'Includes the hypothetical purchase')
+        line(result,'After reserves and remaining buffer',money(free),free<0?'Projected shortfall':'Unallocated cash')
+        if(o.income)line(result,'If scheduled pay arrives',money(before+o.income),'Cash including '+money(o.income)+' expected income')
+      }
+      daily.oninput=purchase.oninput=calculate
+      p.append(el('p','Try a purchase without changing the ledger. Daily spending starts at the prior 30 days of expenses divided by 30, excluding recorded bills and installments. Adjust it for irregular expenses.'),form,result)
+      calculate()
+    }
+    if(page==='Goals'){
+      const p=card('Savings buckets')
+      line(p,'Total set aside',money(sum(d.goals,'reserved')),d.cash?money(d.cash.balance-sum(d.goals,'reserved'))+' cash outside buckets':'Set cash in Payday to see what remains.')
+      p.append(el('p','Use a goal above as a bucket. Allocations change your safe-to-spend amount without moving money at the bank.'))
+      if(!d.goals.length)return
+      const form=el('form',null,'finance-fields')
+      const bucket=select('Bucket',d.goals.map(g=>[g.id,g.title]),d.goals[0].id)
+      const action=select('Action',[['add','Set aside'],['release','Release']],'add')
+      form.append(bucket,action);field(form,'Amount ($)','amount','','number','.01')
+      submit(form,'Update bucket',v=>{
+        const g=d.goals.find(g=>g.id===bucket.value)
+        const reserved=g.reserved+cents(v.amount)*(action.value==='add'?1:-1)
+        if(reserved<0||reserved>99999999999){error.textContent='Check the bucket balance and amount.';error.hidden=false;return}
+        post('goals/'+g.id+'?revision='+g.revision,'PUT',{title:g.title,baby:!!g.baby,target:g.target,reserved})
+      })
+      p.append(form)
+    }
+    if(page==='Insights'){
+      const expenses=d.entries.filter(e=>e.kind==='expense'&&e.day<=today)
+      const grid=el('div',null,'dashboard');root.append(grid)
+      const heat=panel('Spending calendar'),people=panel('Household spending')
+      grid.append(heat,people)
+      const calendar=el('div',null,'heatmap')
+      const start=new Date(month+'-01T00:00:00Z')
+      const last=new Date(stamp(month+'-01'))
+      last.setUTCMonth(last.getUTCMonth()+1,0)
+      const days=Array.from({length:last.getUTCDate()},(_,i)=>{
+        const day=plus(month+'-01',i)
+        const purchases=expenses.filter(e=>e.day===day)
+        return {day,purchases,total:sum(purchases)}
+      })
+      const peak=days.reduce((a,b)=>a.total>=b.total?a:b)
+      const detail=el('div')
+      function pick(item){
+        detail.replaceChildren()
+        for(const b of calendar.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.day===item.day))
+        line(detail,item.day,money(item.total),item.purchases.length+' purchases')
+        for(const e of item.purchases)line(detail,e.description,money(e.cents),e.category)
+      }
+      for(const ch of 'SMTWTFS')calendar.append(el('small',ch))
+      for(let i=0;i<start.getUTCDay();i++)calendar.append(el('span'))
+      days.forEach((item,i)=>{
+        const cell=button(i+1,()=>pick(item),'heat-cell')
+        cell.dataset.day=item.day
+        cell.title=item.day+' · '+money(item.total)
+        cell.setAttribute('aria-label',cell.title)
+        if(item.total)cell.style.background='color-mix(in srgb, var(--accent) '+(14+42*item.total/peak.total)+'%, var(--surface))'
+        calendar.append(cell)
+      })
+      heat.append(el('small','Darker or brighter cells indicate higher spending. Select a day for details.'),calendar,detail)
+      pick(peak)
+      const members=[['shared','Shared'],...d.members.map(m=>[m.login,m.name])]
+      const owner=e=>Household.owner(d,e)
+      const total=sum(expenses)
+      for(const [id,name] of members){
+        const amount=sum(expenses.filter(e=>owner(e)===id))
+        line(people,name,money(amount),total?pct(amount/total)+' of expenses':'No spending')
+        const track=el('div',null,'track'),bar=el('i')
+        bar.style.display='block';bar.style.background='var(--accent)';bar.style.width=total?100*amount/total+'%':'0%'
+        track.append(bar);people.append(track)
+      }
+      people.append(el('p','Expenses default to Shared. Assign personal purchases here or in Household.'))
+      const details=el('details')
+      details.append(el('summary','Assign expenses ('+expenses.length+')'))
+      for(const e of expenses){
+        const input=select('Owner of '+e.description,members,owner(e))
+        input.onchange=()=>save({assigned:{...s.assigned,[e.id]:input.value}})
+        line(details,e.description,input,e.day+' · '+money(e.cents))
+      }
+      people.append(details)
+      const subscriptions=card('Subscriptions & recurring charges')
+      subscriptions.append(el('small','Estimates from the latest three ledger charges at regular intervals. Check these before scheduling a bill.'))
+      if(!d.subs.length)subscriptions.append(el('p','No recurring charges detected.'))
+      for(const sub of d.subs){
+        const diff=sub.cents-sub.previous
+        const note=sub.frequency+' · Next estimate '+sub.next+(diff?' · '+(diff>0?'Up ':'Down ')+money(Math.abs(diff)):'')
+        const row=line(subscriptions,sub.title,money(sub.cents),note)
+        row.append(button('Hide',()=>save({ignored:[...s.ignored,sub.key]})))
+      }
+      if(s.ignored.length)subscriptions.append(button('Restore hidden merchants',()=>save({ignored:[]})))
+      const rollover=card('Budget rollover')
+      rollover.append(el('p','Carry unused category funds forward from a selected month. Overspending reduces the available carry to zero. Changing a past entry recalculates later months.'))
+      const form=el('form',null,'finance-fields')
+      const cats=[...new Set(history.map(h=>h.category))].sort()
+      if(cats.length){
+        const category=select('Category',cats.map(c=>[c,c]),cats[0])
+        form.append(category)
+        const startMonth=field(form,'Start saving unused funds in','month',month,'month')
+        startMonth.max='9999-12'
+        submit(form,'Enable rollover',v=>save({rollover:{...s.rollover,[category.value]:v.month}}))
+        rollover.append(form)
+      }else rollover.append(el('p','Set a budget in Overview first.'))
+      for(const [category,from] of Object.entries(s.rollover)){
+        const carry=d.limits.find(l=>l.category===category)?.carry||0
+        line(rollover,category,button('Turn off',()=>{
+          const rollover={...s.rollover};delete rollover[category];save({rollover})
+        }),money(carry)+' carried into '+month+' · Started '+from)
+      }
+      const learned=card('Merchant categories')
+      learned.append(el('p','Bank review suggests the category from your latest matching merchant and transaction type in the past 13 months. Edit an entry or change its category before adding it to teach the next suggestion.'))
+      const search=el('input'),results=el('div')
+      search.type='search';search.placeholder='Search learned merchants';search.setAttribute('aria-label',search.placeholder)
+      const update=()=>{
+        results.replaceChildren()
+        const rows=[...d.rules].filter(([key])=>key.includes(norm(search.value)))
+        for(const [key,category] of rows.slice(0,20)){
+          const split=key.indexOf('|')
+          line(results,key.slice(split+1),category,key.slice(0,split))
+        }
+        if(!rows.length)results.append(el('p','No matches yet.'))
+        if(rows.length>20)results.append(el('small','Showing 20 matches. Narrow the search for more.'))
+      }
+      learned.append(search,results);search.oninput=update;update()
+    }
+    if(page==='Wealth'){
+      const assets=sum(s.positions.filter(p=>p.kind==='Asset'))+(s.include_cash&&d.cash?d.cash.balance:0)
+      const debts=sum(s.positions.filter(p=>p.kind==='Debt'))
+      const net=assets-debts
+      const top=card('Household net worth',button('Save snapshot',()=>{
+        const snapshot={day:today,assets:Math.max(assets,0),debts:debts+Math.max(0,-assets)}
+        const older=s.snapshots.filter(x=>x.day!==today)
+        if(older.length!==s.snapshots.length&&!confirm('Replace today’s saved net worth?'))return
+        save({snapshots:[snapshot,...older].sort((a,b)=>b.day.localeCompare(a.day))})
+      },'primary'))
+      top.append(el('strong',money(net),'spend-amount'))
+      line(top,'Assets',money(assets));line(top,'Debt',money(debts))
+      top.append(el('p','Only listed balances count. Add private bank balances manually if you want to share them. Avoid counting cash and reserved savings twice.'))
+      if(d.cash||s.include_cash)top.append(button(s.include_cash?'Exclude Payday cash':'Include Payday cash ('+money(d.cash.balance)+')',()=>save({include_cash:!s.include_cash}),'outline'))
+      const positions=card('Assets & debts')
+      const editor=el('div')
+      function edit(p){
+        editor.replaceChildren()
+        const form=el('form',null,'finance-fields')
+        const kind=select('Type',[['Asset','Asset'],['Debt','Debt']],p?.kind||'Asset')
+        form.append(kind)
+        const name=field(form,'Name','name',p?.name||'','text')
+        field(form,'Balance ($)','amount',p?p.cents/100:'')
+        const rate=field(form,'APR (%)','rate',(p?.apr||0)/100)
+        rate.max='1000'
+        const minimum=field(form,'Monthly minimum ($)','minimum',(p?.minimum||0)/100)
+        function toggle(){for(const input of [rate,minimum])input.parentElement.hidden=kind.value!=='Debt'}
+        kind.onchange=toggle;toggle()
+        submit(form,p?'Save balance':'Add balance',v=>{
+          if(!name.value.trim())return
+          const row={id:p?.id||crypto.randomUUID(),name:v.name.trim(),kind:kind.value,cents:cents(v.amount),
+            apr:kind.value==='Debt'?cents(v.rate):0,minimum:kind.value==='Debt'?cents(v.minimum):0}
+          save({positions:[...s.positions.filter(x=>x.id!==row.id),row]})
+        })
+        if(p)form.append(button('Cancel',()=>edit()))
+        editor.append(form)
+        if(p)name.focus()
+      }
+      for(const p of s.positions){
+        const row=line(positions,p.name,money(p.cents),p.kind==='Debt'?'Debt · '+p.apr/100+'% APR · '+money(p.minimum)+' minimum':'Asset')
+        row.append(button('Edit',()=>edit(p)),button('Remove',()=>{
+          if(confirm('Remove '+p.name+' from your household totals?'))save({positions:s.positions.filter(x=>x.id!==p.id)})
+        },'danger'))
+      }
+      edit();positions.append(editor)
+      const payoffCard=card('Debt payoff')
+      payoffCard.append(el('p','Compares a fixed monthly payment using your entered minimums plus extra. Estimates assume monthly interest at APR ÷ 12, no new charges and no fees.'))
+      if(debts){
+        const form=el('form',null,'finance-fields'),comparison=el('div',null,'plan-totals')
+        const extra=field(form,'Extra per month ($)','extra',s.extra/100)
+        submit(form,'Save monthly extra',v=>save({extra:cents(v.extra)}))
+        function compare(){
+          comparison.replaceChildren()
+          if(!extra.checkValidity())return
+          for(const mode of ['Snowball','Avalanche']){
+            const result=payoff(s.positions,cents(extra.value),mode)
+            const box=el('div')
+            box.append(el('b',mode),el('small',mode==='Snowball'?'Smallest balance first':'Highest APR first'))
+            if(result){
+              box.append(el('strong',result.months+' months'),el('small',money(result.interest)+' interest · '+money(result.budget)+'/mo'))
+              for(const item of result.order)box.append(el('small',item.name+' · month '+item.month))
+            }else box.append(el('p','Not repaid within 50 years. Try a larger payment.'))
+            comparison.append(box)
+          }
+        }
+        extra.oninput=compare;compare()
+        payoffCard.append(form,comparison)
+      }else payoffCard.append(el('small','Add a debt above to compare strategies.'))
+      const historyCard=card('Net worth history')
+      if(!s.snapshots.length)historyCard.append(el('p','Save a snapshot above to start tracking changes.'))
+      s.snapshots.forEach((v,i)=>{
+        const prev=s.snapshots[i+1]
+        line(historyCard,v.day,money(v.assets-v.debts),prev?money(v.assets-v.debts-prev.assets+prev.debts)+' change':'First snapshot')
+      })
+    }
+    if(page==='Alerts'){
+      const p=card('Household alerts')
+      p.append(el('p','Upcoming bills in the next seven days, overdue payments, price increases, bank issues and current budgets at 90% or above.'))
+      if(!d.alerts.length)p.append(el('b','You’re caught up.'))
+      if(!d.banks.demo&&'Notification' in window&&'serviceWorker' in navigator){
+        const reminder=card('Device reminders')
+        reminder.append(el('p','Show a notification count once per day when this browser loads the budget with active alerts. No amounts or merchant names appear on your lock screen.'))
+        const note=el('p')
+        const toggle=button('Enable reminders',async()=>{
+          try{
+            if(localStorage.getItem(reminders)==='yes'){
+              localStorage.removeItem(reminders)
+              toggle.textContent='Enable reminders'
+              note.textContent='Reminders off.'
+            }else if(await Notification.requestPermission()==='granted'){
+              localStorage.setItem(reminders,'yes')
+              toggle.textContent='Disable reminders'
+              note.textContent='Reminders enabled on this browser.'
+              void notify(d,today)
+            }else note.textContent='Notifications are blocked in browser settings.'
+          }catch{note.textContent='Device reminders are unavailable in this browser.'}
+        },'outline')
+        try{if(localStorage.getItem(reminders)==='yes')toggle.textContent='Disable reminders'}catch{}
+        reminder.append(toggle,note)
+      }
+      for(const a of d.alerts)line(p,a.title,button('Open '+a.page,()=>go(a.page)),a.note)
+    }
+  }
+  return {prepare,show,budgets,recurring,payoff,forecast,notify}
+})()
+// END LEDGER
 const by=id=>document.getElementById(id), money=n=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n/100)
 const now=new Date(), today=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10), current=today.slice(0,7)
 const seed=()=>({members:[['Alex','alex@example.com'],['Sam','sam@example.com']],entries:[
- ['Weekly groceries','Groceries',8642,'expense','Alex'],['Electric bill','Utilities',11200,'expense','Sam'],['Monthly rent','Housing',125000,'expense','Sam'],['Paycheck','Salary',420000,'income','Alex']
-].map(([description,category,cents,kind,who],i)=>({id:String(i),description,category,cents,kind,day:current+'-01',who,updated:who})),limits:[['Housing',125000],['Groceries',65000],['Utilities',22000],['Dining out',18000]].map(([category,cents])=>({category,cents,month:current})),history:[]})
-let data=seed(), page='Payday',mode,edit
+ ['Noodle House','Dining out',3145,'expense','Alex'],['Weekly groceries','Groceries',8642,'expense','Alex'],['Electric bill','Utilities',11200,'expense','Sam'],['Monthly rent','Housing',125000,'expense','Sam'],['Paycheck','Salary',240000,'income','Alex'],['Paycheck','Salary',180000,'income','Sam']
+].map(([description,category,cents,kind,who],i)=>({id:String(i),description,category,cents,kind,day:current+'-'+String(Math.max(1,now.getDate()-i-1)).padStart(2,'0'),who,updated:who})),limits:[['Housing',125000],['Groceries',65000],['Utilities',22000],['Dining out',18000]].map(([category,cents])=>({category,cents,month:current})),history:[]})
+let data=seed(), page='Overview',mode,edit
+let actor='alex@example.com'
+const activeName=()=>data.members.find(m=>m[1]===actor)?.[0]||'Alex'
+by('profile').onchange=e=>{actor=e.target.value;render()}
 try{data=JSON.parse(localStorage.getItem('common-ledger-preview-v1'))||data}catch{}
 const save=()=>{try{localStorage.setItem('common-ledger-preview-v1',JSON.stringify(data))}catch{}}
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n}
@@ -78,7 +1357,8 @@ const button=(text,fn,cls)=>{const n=el('button',text,cls);n.onclick=fn;return n
 const panel=(title,action)=>{const n=el('section',undefined,'panel'),h=el('div',undefined,'sectionhead');h.append(el('h2',title));if(action)h.append(action);n.append(h);by('content').append(n);return n}
 const line=(parent,a,b)=>{const n=el('div',undefined,'member');n.append(el('b',a),el('small',b));parent.append(n)}
 by('month').value=current
-by('month').onchange=render
+let drillCategory=''
+by('month').onchange=()=>{drillCategory='';if(!by('month').value)by('month').value=current;render()}
 function showInstallments(root, plans, payments, today, submit) {
   const money = cents => (cents / 100).toLocaleString('en-US', {style:'currency',currency:'USD'})
   const node = (tag, text, cls) => {
@@ -178,7 +1458,7 @@ function renderPlans(){
      const plan=data.plans.find(p=>p.id===match[1]),number=Number(match[2])
      if(data.payments.some(p=>p.plan_id===plan.id&&p.number===number))return
      const entry_id=crypto.randomUUID()
-     data.entries.unshift({id:entry_id,kind:'expense',description:plan.purchase+' · '+number+'/'+plan.installments,category:plan.category,day:match[3],cents:Math.floor(plan.cents/plan.installments)+Number(number<=plan.cents%plan.installments),who:'Alex',updated:'Alex'})
+     data.entries.unshift({id:entry_id,kind:'expense',description:plan.purchase+' · '+number+'/'+plan.installments,category:plan.category,day:match[3],cents:Math.floor(plan.cents/plan.installments)+Number(number<=plan.cents%plan.installments),created_by:actor,who:activeName(),updated:activeName()})
      data.payments.push({plan_id:plan.id,number,entry_id})
      data.history.unshift('Paid installment · '+plan.purchase)
    }
@@ -225,7 +1505,7 @@ const HouseholdPlanner = (() => {
   }
   const themes=['Bright','Dark','Soft']
   function theme(value){
-    try{value=value||localStorage.getItem('ledger-appearance')||'Bright';localStorage.setItem('ledger-appearance',value)}catch{}
+    try{value=value||localStorage.getItem('ledger-appearance')||'Dark';localStorage.setItem('ledger-appearance',value)}catch{}
     document.documentElement.dataset.appearance=themes.includes(value)?value:'Bright'
   }
   function appearance(root){
@@ -339,11 +1619,11 @@ const HouseholdPlanner = (() => {
 
 function seedSchedule(){
  const offset=n=>new Date(Date.parse(today+'T00:00:00Z')+n*86400000).toISOString().slice(0,10)
- return [{id:'pay-demo',kind:'payday',title:'Alex’s paycheck',cents:210000,start_day:offset(6),cadence:'Every two weeks'},
+ return [{id:'pay-demo',created_by:'alex@example.com',kind:'payday',title:'Alex’s paycheck',cents:210000,start_day:offset(6),cadence:'Every two weeks'},
  {id:'bill-demo',kind:'bill',title:'Internet',cents:6500,start_day:offset(2),cadence:'Monthly'}]
 }
 async function plannerAction(path,method,body){
- if(path==='schedules'){data.schedules.push({...body,id:crypto.randomUUID()});data.history.unshift('Scheduled '+body.kind+' · '+body.title)}
+ if(path==='schedules'){data.schedules.push({...body,id:crypto.randomUUID(),created_by:actor});data.history.unshift('Scheduled '+body.kind+' · '+body.title)}
  else if(method==='DELETE'){const id=path.split('/')[1];data.schedules=data.schedules.filter(s=>s.id!==id);data.settlements=data.settlements.filter(s=>s.schedule_id!==id);data.history.unshift('Removed schedule')}
  else{
    const [route,query]=path.split('?'),[type,id,,key]=route.split('/'),day=new URLSearchParams(query).get('day'),entry_id=crypto.randomUUID()
@@ -351,12 +1631,13 @@ async function plannerAction(path,method,body){
      const p=data.plans.find(p=>p.id===id),number=Number(key)
      if(data.payments.some(x=>x.plan_id===id&&x.number===number))return
      data.payments.push({plan_id:id,number,entry_id})
-     data.entries.unshift({id:entry_id,description:p.purchase+' · '+number+'/'+p.installments,kind:'expense',category:p.category,day,cents:Math.floor(p.cents/p.installments)+Number(number<=p.cents%p.installments),who:'Alex',updated:'Alex'})
+     data.entries.unshift({id:entry_id,description:p.purchase+' · '+number+'/'+p.installments,kind:'expense',category:p.category,day,cents:Math.floor(p.cents/p.installments)+Number(number<=p.cents%p.installments),created_by:actor,who:activeName(),updated:activeName()})
    }else{
      const s=data.schedules.find(s=>s.id===id)
      if(data.settlements.some(x=>x.schedule_id===id&&x.day===key))return
      data.settlements.push({schedule_id:id,day:key,entry_id})
-     data.entries.unshift({id:entry_id,description:s.title,kind:s.kind==='bill'?'expense':'income',category:s.kind==='bill'?(s.category||'Bills'):'Paycheck',day,cents:s.cents,who:'Alex',updated:'Alex'})
+     if(s.kind==='payday')data.planning.settings.assigned[entry_id]=data.planning.settings.payday_owners?.[s.id]||s.created_by||actor
+     data.entries.unshift({id:entry_id,description:s.title,kind:s.kind==='bill'?'expense':'income',category:s.kind==='bill'?(s.category||'Bills'):'Paycheck',day,cents:s.cents,created_by:actor,who:activeName(),updated:activeName()})
    }
    data.history.unshift('Recorded · '+data.entries[0].description)
  }
@@ -494,17 +1775,37 @@ const FamilyBudget = (() => {
     for(const e of purchases)line(ledger,e.description,e.day+' · '+usd(e.cents))
     goals(true)
   }
-  return {show}
+  return {show,dueThrough}
 })()
 
 function demoLedger(){return data.entries.filter(e=>e.day<=today).reduce((n,e)=>n+(e.kind==='income'?e.cents:-e.cents),0)}
 function demoFamily(){
+ // Add illustrative prior months once, preserving edited months and reconciled cash.
+ if(!data.trendHistory){
+   const before=demoLedger()
+   for(let i=1;i<=12;i++){
+     const month=new Date(Date.UTC(now.getFullYear(),now.getMonth()-i,1)).toISOString().slice(0,7)
+     if(data.entries.some(e=>e.day.startsWith(month)))continue
+     const sample=[
+       ['Paycheck','Salary',210000,'01'],['Monthly rent','Housing',125000,'02'],
+       ['Groceries','Groceries',22400+i*1297%10500,'07'],['Electric bill','Utilities',9800+i*2551%7700,'11'],
+       ['Paycheck','Salary',204000+i*9100%44000,'15'],['Childcare','Baby / Childcare',70000,'16'],
+       ['Groceries','Groceries',18100+i*2311%14000,'21'],['Restaurants','Dining out',10400+i*7813%23000,'25']
+     ]
+     for(const [description,category,cents,day] of sample){
+       data.entries.push({id:'sample-'+month+'-'+day,description,category,cents,day:month+'-'+day,
+         kind:category==='Salary'?'income':'expense',who:day==='15'?'Sam':'Alex',updated:'Alex'})
+     }
+   }
+   if(data.familyInitialized)data.cashOffset-=demoLedger()-before
+   data.trendHistory=true
+ }
  if(!data.familyInitialized){
    data.familyInitialized=true
    data.entries.unshift({id:'baby-diapers',kind:'expense',description:'Diapers and wipes',category:'Baby / Diapers & wipes',day:today,cents:3249,who:'Sam',updated:'Sam'})
    data.limits.push({month:current,category:'Baby / Diapers & wipes',cents:9500})
    data.schedules.push({id:'baby-care',kind:'bill',title:'Childcare',category:'Baby / Childcare',cents:17500,start_day:today,cadence:'Weekly'})
-   data.schedules.push({id:'pay-demo-sam',kind:'payday',title:'Sam’s paycheck',cents:165000,start_day:new Date(Date.parse(today+'T00:00:00Z')+14*86400000).toISOString().slice(0,10),cadence:'Every two weeks'})
+   data.schedules.push({id:'pay-demo-sam',created_by:'sam@example.com',kind:'payday',title:'Sam’s paycheck',cents:165000,start_day:new Date(Date.parse(today+'T00:00:00Z')+14*86400000).toISOString().slice(0,10),cadence:'Every two weeks'})
    data.goals=[{id:'baby-fund',title:'Baby emergency fund',baby:true,target:200000,reserved:30000,revision:1}]
    data.cashOffset=210000-demoLedger();data.buffer=25000
  }
@@ -516,39 +1817,132 @@ async function familyAction(path,method,body){
  else if(path==='goals'){data.goals.push({...body,id,revision:1})}
  else if(path.startsWith('goals/')&&method==='DELETE'){data.goals=data.goals.filter(g=>g.id!==path.slice(6).split('?')[0]);body={title:'savings goals'}}
  else if(path.startsWith('goals/')){const goal=data.goals.find(g=>g.id===path.slice(6).split('?')[0]);Object.assign(goal,body,{revision:goal.revision+1})}
- else if(path==='entries'){data.entries.unshift({...body,id,who:'Alex',updated:'Alex'})}
+ else if(path==='entries'){data.entries.unshift({...body,id,created_by:actor,who:activeName(),updated:activeName()})}
  else if(path==='schedules'){data.schedules.push({...body,id})}
  else if(path==='plans'){data.plans.push({...body,id})}
  else if(path==='limits'){const existing=data.limits.find(l=>l.month===body.month&&l.category===body.category);if(existing)Object.assign(existing,body);else data.limits.push(body)}
  data.history.unshift('Updated '+(body.title||body.description||body.purchase||body.category||'household cash'));save();render()
 }
+function previewFinance(month,rows,limits){
+ if(!data.planning){
+   const before=demoLedger()
+   for(let i=1;i<=4;i++){
+     const day=new Date(Date.UTC(now.getFullYear(),now.getMonth()-i,23)).toISOString().slice(0,10)
+     data.entries.push({id:'music-'+day,day,description:'Music plan',category:'Subscriptions',cents:i===1?1299:999,kind:'expense',who:'Sam',updated:'Sam'})
+   }
+   data.cashOffset-=demoLedger()-before
+   data.planning={revision:0,settings:{
+     rollover:{},ignored:[],assigned:{},extra:8500,include_cash:true,
+     positions:[
+       {id:'car',name:'Car',kind:'Asset',cents:1450000,apr:0,minimum:0},
+       {id:'auto',name:'Car loan',kind:'Debt',cents:680000,apr:650,minimum:24500},
+       {id:'card',name:'Credit card',kind:'Debt',cents:132500,apr:2099,minimum:5000}
+     ],snapshots:[]}}
+ }
+ if(!data.banks.items[0].balances)data.banks.items[0].balances=[
+   {label:'Everyday checking **1234',kind:'checking',cents:148500},
+   {label:'Savings **6789',kind:'savings',cents:61500},
+   {label:'Rewards card **4321',kind:'credit',cents:132500}]
+ const members=data.members.map(([name,login])=>({name,login}))
+ const entries=rows.map(e=>({...e,created_by:e.created_by||members.find(m=>m.name===e.who)?.login||members[0].login}))
+ const recent=data.entries.filter(e=>e.day<=today).sort((a,b)=>b.day.localeCompare(a.day))
+ const totals=new Map()
+ function categoryTotals(m,category){
+   const id=JSON.stringify([m,category])
+   if(!totals.has(id))totals.set(id,{month:m,category,budget:0,spent:0})
+   return totals.get(id)
+ }
+ for(const e of data.entries)if(e.kind==='expense')categoryTotals(e.day.slice(0,7),e.category).spent+=e.cents
+ for(const l of data.limits)categoryTotals(l.month,l.category).budget+=l.cents
+ const planning={...data.planning,recent,history:[...totals.values()].sort((a,b)=>a.month.localeCompare(b.month)),current_limits:data.limits.filter(l=>l.month===current)}
+ const banks=actor===members[0].login?data.banks:{...data.banks,items:[],feed:[]}
+ return Finance.prepare({...data,planning,entries,limits,members,actor,banks},month,today)
+}
+async function saveFinance(path,method,body){
+ if(path==='members'){data.members.push([body.name,body.login]);save();render();return}
+ if(path!=='planning')return familyAction(path,method,body)
+ data.planning={revision:body.revision+1,settings:body.settings}
+ data.history.unshift('Updated household plans');save();render()
+}
 function render(){
  data.plans??=defaultPlans();data.payments??=[];data.schedules??=seedSchedule();data.settlements??=[];demoFamily()
  const m=by('month').value,rows=data.entries.filter(e=>e.day.startsWith(m)).sort((a,b)=>b.day.localeCompare(a.day)),limits=data.limits.filter(l=>l.month===m)
- by('nav').replaceChildren();for(const t of ['Payday','Calendar','Overview','Baby','Goals','Transactions','Settings']){const b=button(t,()=>{page=t;render()});if(t===page)b.setAttribute('aria-current','page');by('nav').append(b)}
- by('heading').textContent=page==='Overview'?'Balances & plans':page==='Payday'?'Payday timeline':page==='Calendar'?'Payment calendar':page;by('month').hidden=['Settings','Goals','Payday'].includes(page);by('content').replaceChildren()
- if(['Payday','Baby','Goals'].includes(page)){const area=el('div');by('content').append(area);FamilyBudget.show(area,data,page,m,today,familyAction);if(page!=='Payday')return}
+ data.banks??={demo:true,configured:true,items:[{id:'demo',label:'Sample Bank',status:'ready'}],feed:[
+  ['Corner Market',4286,'Groceries'],['City Transit',250,'Transportation'],['Electric bill',11200,'Utilities']
+ ].map(([description,cents,category],i)=>({id:String(i),item:'demo',day:today,account:'Checking \u2022\u20221234',description,cents,category,kind:'expense',state:'new',revision:1,possible_match:i===2}))}
+ const go=(tab,category='')=>{drillCategory=category;page=tab;render();window.scrollTo(0,0)}
+ const view=previewFinance(m,rows,limits)
+ by('profile').replaceChildren(...view.members.map(m=>new Option(m.name,m.login)))
+ by('profile').value=actor
+ Ledger.nav(by('nav'),page,go,view.banks.feed.length,view.alerts.length)
+ by('heading').textContent=page==='Payday'?'Payday timeline':page==='Calendar'?'Payment calendar':page
+ by('month').hidden=['Settings','Goals','Payday','Banks','Wealth','Alerts'].includes(page)
+ by('add').hidden=!['Overview','Transactions','Household'].includes(page)
+ by('plaid').hidden=by('add').hidden||page==='Household'
+ by('plaid').onclick=()=>go('Banks')
+ by('add').onclick=()=>openForm('entry')
+ by('content').replaceChildren()
+ if(page==='Banks'){
+   BankView.show(by('content'),view.banks,limits.map(l=>l.category),async(path,method,body)=>{
+     if(path!=='banks/review')throw Error('Live linking is unavailable in the demo.')
+     for(const d of body){
+       const tx=data.banks.feed.find(t=>d.id===t.id)
+       if(d.action==='add')data.entries.unshift({id:crypto.randomUUID(),category:d.category,cents:tx.cents,day:tx.day,description:tx.description,kind:tx.kind,bank:true,created_by:actor,who:activeName(),updated:activeName()})
+       data.banks.feed=data.banks.feed.filter(t=>d.id!==t.id)
+     }
+     save()
+   },render)
+   return
+ }
+ if(['Payday','Baby','Goals'].includes(page)){const area=el('div');by('content').append(area);FamilyBudget.show(area,view,page,m,today,familyAction);if(page==='Baby')return}
+ if(['Household','Insights','Wealth','Alerts','Payday','Goals'].includes(page)){
+   const area=el('div');by('content').append(area)
+   Finance.show(area,view,page,m,today,saveFinance,tab=>{if(page==='Alerts')by('month').value=current;go(tab)})
+   if(page!=='Payday')return
+ }
  if(page==='Payday'||page==='Calendar'){const area=el('div');by('content').append(area);HouseholdPlanner.show(area,data,page,m,today,plannerAction);return}
- if(page==='Overview'){renderPlans();const total=k=>rows.filter(e=>e.kind===k).reduce((s,e)=>s+e.cents,0),budget=limits.reduce((s,l)=>s+l.cents,0),card=el('section',undefined,'summary'),out=el('div'),dl=el('dl')
- out.append(el('small','Monthly budget remaining'),el('strong',money(budget-total('expense'))),el('span','of '+money(budget)+' planned'));for(const k of ['income','expense'])dl.append(el('dt',k==='income'?'Income':'Expenses'),el('dd',money(total(k))));card.append(out,dl);by('content').append(card);const upcoming=el('div');by('content').append(upcoming);HouseholdPlanner.show(upcoming,data,'Overview',m,today,plannerAction)
- const p=panel('Category budgets',button('Set budget',()=>openForm('limit'),'outline'))
- for(const category of [...new Set([...limits.map(l=>l.category),...rows.filter(e=>e.kind==='expense').map(e=>e.category)])].sort()){const limit=limits.find(l=>l.category===category),spent=rows.filter(e=>e.kind==='expense'&&e.category===category).reduce((s,e)=>s+e.cents,0),n=el('div',undefined,'category'),r=el('div'),bar=el('progress');bar.max=limit?.cents||1;bar.value=spent;bar.setAttribute('aria-label',category);r.append(el('b',category),el('span',money(spent)+' / '+(limit?money(limit.cents):'Unbudgeted')));n.append(r,bar);p.append(n)}}
- if(page!=='Settings'){const p=panel(page==='Overview'?'Recent transactions':'Monthly transactions',button('+ Add entry',()=>openForm('entry'),'primary'));if(!rows.length)p.append(el('p','No transactions for this month.'));for(const e of (page==='Overview'?rows.slice(0,5):rows)){const b=button('',()=>openForm('entry',e),'transaction'),s=el('span');s.append(el('b',e.description),el('small',e.day+' · '+e.category));b.append(s,el('strong',(e.kind==='income'?'+':'−')+money(e.cents),e.kind));p.append(b)}}
- else{const appearance=panel('Appearance');HouseholdPlanner.appearance(appearance);const p=panel('Household members',button('Add or rename member',()=>openForm('member'),'outline'));for(const [n,l] of data.members)line(p,n,l);const h=panel('Recent activity');if(!data.history.length)h.append(el('p','Changes you make in this preview appear here.'));for(const v of data.history)line(h,v,'Alex')}
+ if(page==='Overview'||page==='Transactions'){
+   const dashboard=el('div');by('content').append(dashboard)
+   const trends={month:m,today,rows:data.entries.filter(e=>e.day<=today).map(e=>({
+     month:e.day.slice(0,7),kind:e.kind,category:e.category,cents:e.cents,through_day:e.day.slice(-2)<=today.slice(-2)?e.cents:0
+   }))}
+   Ledger.render(dashboard,{...view,trends},page,{go,category:drillCategory,jump:(key,category)=>{by('month').value=key;go('Transactions',category)},edit:e=>openForm('entry',e),budget:()=>openForm('limit'),banks:data.banks})
+   if(page==='Overview'){
+     const upcoming=el('div');by('content').append(upcoming)
+     HouseholdPlanner.show(upcoming,data,page,m,today,plannerAction)
+     renderPlans()
+   }
+ }
+ else{panel('Bank connections',button('Manage Plaid',()=>go('Banks'),'outline'));const appearance=panel('Appearance');HouseholdPlanner.appearance(appearance);const p=panel('Household members',button('Add or rename member',()=>openForm('member'),'outline'));for(const [n,l] of data.members)line(p,n,l);const h=panel('Recent activity');if(!data.history.length)h.append(el('p','Changes you make in this preview appear here.'));for(const v of data.history)line(h,v,'Alex')}
 }
 function openForm(type,item){mode=type;edit=item;by('formTitle').textContent=type==='limit'?'Set category budget':type==='member'?'Household member':item?'Edit transaction':'Add transaction';by('fields').replaceChildren()
  function field(label,key,kind,val){const l=el('label',label),input=el(kind==='select'?'select':'input');input.name=key;input.required=true;if(kind==='select'){for(const k of ['expense','income']){const o=el('option',k);o.value=k;input.append(o)}}else input.type=kind;if(kind==='number'){input.step='.01';input.min=type==='limit'?0:.01}input.value=val??'';l.style.marginBottom='10px';l.append(input);by('fields').append(l)}
  if(type==='entry'){field('Type','kind','select',item?.kind||'expense');field('Description','description','text',item?.description);field('Date','day','date',item?.day||(by('month').value===current?today:by('month').value+'-01'))}
+ if(type==='entry'){
+   const kind=by('fields').querySelector('select[name=kind]')
+   const label=el('label'),allocation=el('select');allocation.name='allocation'
+   function choices(){
+     const income=kind.value==='income'
+     label.textContent=income?'Earned by':'Expense for'
+     allocation.replaceChildren(...data.members.map(([name,login])=>new Option(name+(login===actor?' (you)':''),login)))
+     if(!income)allocation.prepend(new Option('Shared household','shared'))
+     const original=item?.created_by||data.members.find(([name])=>name===item?.who)?.[1]||actor
+     const assigned=item?.kind===kind.value?data.planning.settings.assigned[item.id]:null
+     allocation.value=assigned||(income?(item?.kind==='income'?original:actor):'shared')
+     label.append(allocation)
+   }
+   kind.onchange=choices;choices();kind.parentElement.after(label)
+ }
  if(type==='member'){field('Display name','name','text');field('Tailscale login','login','text')}else{field('Category','category','text',item?.category);field('Amount (USD)','amount','number',item?item.cents/100:'')}
  if(item)by('fields').append(el('small','Added by '+item.who+' · Last edited by '+item.updated))
  by('remove').hidden=!item;by('editor').showModal()}
 by('close').onclick=()=>by('editor').close()
 function finish(msg){data.history.unshift(msg);save();by('editor').close();render()}
 by('form').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),amount=Math.round(Number(v.amount)*100)
- if(mode==='entry'&&edit&&(data.payments?.some(p=>p.entry_id===edit.id)||data.settlements?.some(s=>s.entry_id===edit.id))){alert('Delete this linked transaction and record it again to correct it.');return} if(mode==='entry'){const row=edit||{id:String(Date.now()),who:'Alex'};Object.assign(row,{description:v.description,kind:v.kind,day:v.day,category:v.category,cents:amount,updated:'Alex'});if(!edit)data.entries.unshift(row);finish((edit?'Edited':'Added')+' entry · '+row.description)}
+ if(mode==='entry'&&edit&&(data.payments?.some(p=>p.entry_id===edit.id)||data.settlements?.some(s=>s.entry_id===edit.id))){alert('Delete this linked transaction and record it again to correct it.');return} if(mode==='entry'){const row=edit||{id:crypto.randomUUID(),created_by:actor,who:activeName()};data.planning.settings.assigned[row.id]=v.allocation;Object.assign(row,{description:v.description,kind:v.kind,day:v.day,category:v.category,cents:amount,updated:activeName()});if(!edit)data.entries.unshift(row);finish((edit?'Edited':'Added')+' entry · '+row.description)}
  else if(mode==='limit'){const month=by('month').value,old=data.limits.find(l=>l.month===month&&l.category===v.category);if(old)old.cents=amount;else data.limits.push({month,category:v.category,cents:amount});finish('Set budget · '+v.category)}
  else{const old=data.members.find(m=>m[1]===v.login);if(old)old[0]=v.name;else data.members.push([v.name,v.login]);finish('Saved member · '+v.name)}}
 by('remove').onclick=()=>{if(confirm('Delete this sample transaction?')){data.settlements=(data.settlements||[]).filter(s=>s.entry_id!==edit.id);data.payments=(data.payments||[]).filter(p=>p.entry_id!==edit.id);data.entries=data.entries.filter(row=>row.id!==edit.id);finish('Deleted entry · '+edit.description)}}
-by('reset').onclick=()=>{if(confirm('Reset preview changes to the sample budget?')){data=seed();save();by('month').value=current;render()}}
+by('reset').onclick=()=>{if(confirm('Reset preview changes to the sample budget?')){data=seed();actor=data.members[0][1];save();by('month').value=current;render()}}
 render()
 </script></body></html>
