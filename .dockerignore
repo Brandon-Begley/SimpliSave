@@ -5,3 +5,6 @@ backups
 ui/node_modules
 ui/dist
 __pycache__
+
+source.tar.gz
+.serve-host

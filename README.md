@@ -4,7 +4,25 @@ SimpliSave helps a household plan spending between paychecks. Track bills, pay-i
 
 To try the sample household, download and open [Preview.html](Preview.html) in your browser. The demo saves changes in that browser. Open Banks to try the review queue with sample data. Plaid is available only in the self-hosted app. The self-hosted app below uses SQLite and shares changes between household members over Tailscale.
 
-## Install on Linux
+## First install from Windows over SSH
+
+Use a trusted Linux host with Python 3, iproute2, Docker Engine with Compose v2, sudo and Tailscale already signed in. Use an untagged Tailscale client device for your household login. Enable MagicDNS and HTTPS certificates. Limit access to the new HTTPS port in your tailnet policy. Only trusted users should have shell access to the server.
+
+From PowerShell in this Git checkout, run the launcher and supply your SSH destination (such as `user@server`) when prompted. Check the host fingerprint before accepting a new SSH connection. The server will ask for the first member's Tailscale email and installation confirmation. Use your own Tailscale account, even if the server runs under another account.
+
+```powershell
+.\Deploy-SimpliSave.ps1
+```
+
+Add `-Target user@server -CheckOnly` to test local packaging without connecting. The launcher sends a Git archive of HEAD into a **new** private `~/simplisave` directory. There is no GitHub login needed on the server. The archive excludes uncommitted files, local secrets and budget data. The installer checks for existing deployments and listeners, builds the app, waits for health, checks anonymous requests are rejected, and uses [Tailscale Serve](https://tailscale.com/docs/reference/tailscale-cli/serve) only on HTTPS port **8444**. It leaves port 443 alone. To choose a different unused HTTPS port add `-HttpsPort 9443`. Local port 8080 must be free.
+
+Open the printed URL from your own Tailscale device and check **Household** before adding your partner. Include the exact port and trailing slash when registering your Plaid redirect URI. For example, use `https://server.example.ts.net:8444/`. Check `sudo tailscale serve status` and `sudo tailscale funnel status` on the server. The new route must be private. To remove just this Serve route, use `sudo tailscale serve --https=8444 off` with your chosen port.
+
+If setup stops after upload, connect by SSH and run `cd ~/simplisave`. If neither `.env` nor `data` exists, correct the reported issue and retry `python3 deploy_tailnet.py --port 8444`. If setup has already created the data directories, keep them. Inspect `sudo docker compose -p simplisave ps` and `sudo docker compose -p simplisave logs budget`. After fixing the issue, run `sudo docker compose -p simplisave up -d --build --wait`. If the private route was never created, check the port is still unused with `sudo tailscale serve status` before running `sudo tailscale serve --bg --https=8444 http://127.0.0.1:8080`. Never reset the server's whole Serve configuration.
+
+For later upgrades, back up SQLite first. Update the source in place using an archive of the new Git revision, preserving `.env`, `data` and `backups`, and rebuild with the same Compose project name. The launcher is for first installs only.
+
+## Manual install on a dedicated Linux server
 
 Use a Linux server with Docker Engine, the Compose plugin, and Tailscale signed in. Enable MagicDNS and HTTPS certificates in the tailnet. Use a dedicated Serve hostname or check `tailscale serve status` first since this deployment uses the root HTTPS route. Only trusted users and processes should have local access to the server. A local client can supply its own identity header.
 
