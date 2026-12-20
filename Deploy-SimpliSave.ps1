@@ -23,9 +23,16 @@ if ($Target -notmatch '^(?:[a-zA-Z0-9_][a-zA-Z0-9_.-]*@)?[a-zA-Z0-9][a-zA-Z0-9.-
 }
 $archive = Join-Path ([IO.Path]::GetTempPath()) ("simplisave-" + [guid]::NewGuid().ToString('N') + ".tar.gz")
 try {
-    $revision = git -C $PSScriptRoot rev-parse --verify HEAD
-    if ($LASTEXITCODE -ne 0) { throw 'Run this from the SimpliSave git checkout.' }
-    git -C $PSScriptRoot -c core.autocrlf=false archive --format=tar.gz "--output=$archive" $revision
+    if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot '.git'))) {
+        throw 'Run the launcher from a trusted SimpliSave Git checkout.'
+    }
+    # The checkout may have been created by a different Windows account.
+    # Scope trust to this script's directory and these two Git commands only.
+    $gitRoot = $PSScriptRoot.Replace('\', '/')
+    $repoArgs = @('-C', $gitRoot, '-c', "safe.directory=$gitRoot")
+    $revision = git @repoArgs rev-parse --verify HEAD
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot read the SimpliSave commit. See the Git error above.' }
+    git @repoArgs -c core.autocrlf=false archive --format=tar.gz "--output=$archive" $revision
     if ($LASTEXITCODE -ne 0) { throw 'Could not package the current commit.' }
     $files = @(tar -tzf $archive)
     if ($LASTEXITCODE -ne 0 -or $files -notcontains 'deploy_tailnet.py' -or $files -notcontains 'compose.yaml') {
