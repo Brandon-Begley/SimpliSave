@@ -8,3 +8,4 @@ __pycache__
 
 source.tar.gz
 .serve-host
+.deploy-check

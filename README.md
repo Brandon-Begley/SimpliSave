@@ -12,6 +12,8 @@ Choose this option for an existing Linux LXC running Docker with the Compose v2 
 .\Deploy-SimpliSave.ps1 -Target root@proxmox -GuestId 123 -GuestName apps
 ```
 
+For troubleshooting, add `-Diagnose` to the command above. This checks the archive, SSH, CT status, hostname, Docker, Compose, Python, tar and any existing install. If a saved address exists, it also tests HTTPS from your PC. It sends no archive and makes no server changes. The local, ignored `.deploy-check` file stores the latest stage or result without credentials or raw logs.
+
 The launcher checks the guest name and streams committed files into a new `/opt/simplisave` directory inside that guest. It runs a dedicated Tailscale container alongside the app. Neither container publishes a host port. The app listens only on their shared loopback interface. There is no need to change an existing gateway, install Tailscale on Proxmox or pass a TUN device through to the guest.
 
 1. Enable MagicDNS and HTTPS certificates in your tailnet. Enter your own Tailscale login email at the installer prompt.
