@@ -1,4 +1,4 @@
-# First-time installation from a trusted checkout. Sends committed files only.
+# Install from a trusted checkout, or resume the files already in a Proxmox guest.
 [CmdletBinding()]
 param(
     [string]$Target,
@@ -6,9 +6,13 @@ param(
     [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9.-]*$')][string]$GuestName,
     [ValidateRange(1024,65535)][int]$HttpsPort = 8444,
     [switch]$CheckOnly,
-    [switch]$Diagnose
+    [switch]$Diagnose,
+    [switch]$Resume
 )
 $ErrorActionPreference = 'Stop'
+if ($Resume -and ($Diagnose -or $CheckOnly -or -not $GuestId)) {
+    throw 'Use -Resume with -GuestId and -GuestName, without -CheckOnly or -Diagnose.'
+}
 if ([bool]$GuestId -ne [bool]$GuestName) { throw 'Specify both -GuestId and -GuestName for Proxmox.' }
 if ($GuestId -and $PSBoundParameters.ContainsKey('HttpsPort')) {
     throw 'A dedicated Tailscale guest node always uses HTTPS port 443.'
@@ -26,16 +30,8 @@ function Write-DeployCheck([string]$Result) {
         Write-Host $Result
     }
 }
-if (-not $Target) { $Target = Read-Host 'Linux SSH destination (user@hostname)' }
-if ($Target -notmatch '^(?:[a-zA-Z0-9_][a-zA-Z0-9_.-]*@)?[a-zA-Z0-9][a-zA-Z0-9.-]*$') {
-    throw 'Enter an SSH host alias or user@hostname, with no spaces or flags.'
-}
-$archive = Join-Path ([IO.Path]::GetTempPath()) ("simplisave-" + [guid]::NewGuid().ToString('N') + ".tar.gz")
-try {
-    foreach ($tool in 'git','ssh','scp','tar') {
-        Write-DeployCheck "Checking $tool"
-        Get-Command $tool -CommandType Application -ErrorAction Stop | Out-Null
-    }
+
+function New-DeployArchive([string]$archive) {
     Write-DeployCheck 'Checking local Git checkout'
     if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot '.git'))) {
         throw 'Run the launcher from a trusted SimpliSave Git checkout.'
@@ -60,6 +56,20 @@ try {
         throw 'Missing guest deployment files. Update the checkout first.'
     }
     Write-Host "Checked $revision for $Target on Tailscale HTTPS port $port."
+}
+
+if (-not $Target) { $Target = Read-Host 'Linux SSH destination (user@hostname)' }
+if ($Target -notmatch '^(?:[a-zA-Z0-9_][a-zA-Z0-9_.-]*@)?[a-zA-Z0-9][a-zA-Z0-9.-]*$') {
+    throw 'Enter an SSH host alias or user@hostname, with no spaces or flags.'
+}
+$archive = Join-Path ([IO.Path]::GetTempPath()) ("simplisave-" + [guid]::NewGuid().ToString('N') + ".tar.gz")
+try {
+    $tools = if ($Resume) { 'ssh' } else { 'git','ssh','scp','tar' }
+    foreach ($tool in $tools) {
+        Write-DeployCheck "Checking $tool"
+        Get-Command $tool -CommandType Application -ErrorAction Stop | Out-Null
+    }
+    if (-not $Resume) { New-DeployArchive $archive }
     if ($CheckOnly) { return }
     if ($GuestId) {
         $guest = "pct exec $GuestId --"
@@ -86,7 +96,7 @@ try {
             25 = 'Python 3 is unavailable inside the guest.'
             26 = 'tar is unavailable inside the guest.'
             27 = 'Existing /opt/simplisave has no installer. Inspect the directory before proceeding.'
-            28 = 'Existing installation has no verified route. Resume inside the guest with python3 /opt/simplisave/deploy_guest.py.'
+            28 = 'Setup has no saved route. Add -Resume to the install command to continue without uploading files.'
             29 = 'Installation already has a saved route. Run with -Diagnose to check HTTPS.'
             255 = 'SSH connection or authentication failed. Check the SSH error above.'
         }
@@ -109,9 +119,26 @@ try {
                 default { $issues[255] }
             }
         }
-        if ($Diagnose -and $code -eq 29) {
+        $readHost = "$guest cat /opt/simplisave/.serve-host"
+        if (($Diagnose -or $Resume) -and $code -eq 29) {
             Write-DeployCheck 'Checking existing private address'
-            $readHost = "$guest cat /opt/simplisave/.serve-host"
+            Write-Host 'A saved route exists. Checking HTTPS without rebuilding.'
+        } elseif ($Resume -and $code -eq 28) {
+            Write-Host "Resuming the existing installer in CT $GuestId. No files will be uploaded."
+            # Recheck the guest and route in the interactive connection before running the installer.
+            $resumeCommand = @(
+                "hostname -s | grep -Fxiq $GuestName"
+                'cd /opt/simplisave'
+                'test ! -s .serve-host'
+                'for f in deploy_guest.py deploy_tailnet.py compose.guest.yaml compose.yaml Dockerfile .env.example; do test -f $f || { echo Missing $f >&2; exit 1; }; done'
+                'exec python3 -u deploy_guest.py'
+            ) -join ' && '
+            ssh -t $Target "$guest sh -c '$resumeCommand'"
+            if ($LASTEXITCODE -ne 0) {
+                throw 'Resume stopped. Check the installer output above. Use -Diagnose to check the current state.'
+            }
+        } elseif ($Resume -and $code -eq 0) {
+            throw 'No installation to resume. Omit -Resume to start a first install.'
         } elseif ($code -ne 0) {
             $issue = $issues[$code]
             if (-not $issue) { $issue = "Guest check failed with exit code $code." }
@@ -137,7 +164,7 @@ try {
                 if ($transfer.ExitCode -ne 0) { throw 'Guest transfer failed. Check Docker, Python and whether /opt/simplisave already exists.' }
             } finally { $transfer.Dispose() }
             ssh -t $Target "$guest python3 /opt/simplisave/deploy_guest.py"
-            $readHost = "$guest cat /opt/simplisave/.serve-host"
+            if ($LASTEXITCODE -ne 0) { throw 'Install stopped. Check the output above and use -Resume after resolving the problem.' }
         }
     } else {
         # A fresh private directory keeps existing deployments intact.
@@ -146,9 +173,9 @@ try {
         scp $archive ("${Target}:simplisave/source.tar.gz")
         if ($LASTEXITCODE -ne 0) { throw 'Source transfer failed. Check ~/simplisave on the host.' }
         ssh -t $Target "cd simplisave && tar -xzf source.tar.gz && python3 deploy_tailnet.py --port $HttpsPort"
+        if ($LASTEXITCODE -ne 0) { throw 'Install stopped. See the output above and the recovery instructions in README.md.' }
         $readHost = 'cat simplisave/.serve-host'
     }
-    if (-not $Diagnose -and $LASTEXITCODE -ne 0) { throw 'Install stopped. See the output above and the recovery instructions in README.md.' }
     # Check from the actual client so Tailscale supplies the member's identity.
     $dns = ssh $Target $readHost
     if ($LASTEXITCODE -ne 0 -or $dns -isnot [string] -or $dns -notmatch '^[a-z0-9-]+\.[a-z0-9-]+\.ts\.net$') {

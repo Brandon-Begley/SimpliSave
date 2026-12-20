@@ -20,7 +20,13 @@ The launcher checks the guest name and streams committed files into a new `/opt/
 2. Follow the printed Tailscale link to register the new device. Approve the device if required and restrict access to its HTTPS port 443 to your household in the tailnet policy. The installer uses [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve) and refuses a public Funnel on that port.
 3. Keep Tailscale connected on your PC for the final HTTPS check. Open the printed URL and [add your partner](#add-your-partner). Use the actual URL, including the trailing slash, for Plaid.
 
-If installation stops after extraction, use the guest console as root. Run `cd /opt/simplisave`, resolve the reported issue and retry `python3 deploy_guest.py`. To inspect services use `docker compose -f compose.guest.yaml ps`. If only the client check failed, try the printed URL after checking device approval, HTTPS and the signed-in identity. The Windows launcher refuses to overwrite an existing directory.
+If the files were extracted but the installer stopped, resolve the reported issue and add `-Resume` to your original command. Use this only for a trusted installation you started. It runs the installer already in the guest, reuses the existing configuration and data, and skips packaging and upload. If a saved route exists, it only checks HTTPS. SSH may ask for your password again when starting the installer or reading the saved address.
+
+```powershell
+.\Deploy-SimpliSave.ps1 -Target root@proxmox -GuestId 123 -GuestName apps -Resume
+```
+
+You can also resume from the guest console as root with `python3 /opt/simplisave/deploy_guest.py`. To inspect services run `cd /opt/simplisave` then `docker compose -f compose.guest.yaml ps`. If only the client check failed, try the printed URL after checking device approval, HTTPS and the signed-in identity.
 
 For upgrades, back up the database and keep `.env`, `data`, `backups` and the `simplisave_tailnet-state` Docker volume private and intact. Replace the source files in place and rerun `python3 deploy_guest.py`. Use `docker compose -f compose.guest.yaml down` to stop the guest stack without deleting the device identity. Avoid `down -v`.
 
